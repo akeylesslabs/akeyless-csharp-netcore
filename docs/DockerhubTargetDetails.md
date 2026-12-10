@@ -5,6 +5,7 @@ DockerhubTargetDetails
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **Password** | **string** |  | [optional] 
 **UserName** | **string** |  | [optional] 
 

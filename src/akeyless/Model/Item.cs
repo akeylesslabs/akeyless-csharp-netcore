@@ -40,6 +40,7 @@ namespace akeyless.Model
         /// <param name="accessRequestStatus">accessRequestStatus.</param>
         /// <param name="autoRotate">autoRotate.</param>
         /// <param name="bastionDetails">bastionDetails.</param>
+        /// <param name="certIssuerScepRaKeyName">certIssuerScepRaKeyName.</param>
         /// <param name="certIssuerSignerKeyName">certIssuerSignerKeyName.</param>
         /// <param name="certificateIssueDetails">certificateIssueDetails.</param>
         /// <param name="certificates">certificates.</param>
@@ -77,17 +78,19 @@ namespace akeyless.Model
         /// <param name="protectionKeyType">protectionKeyType.</param>
         /// <param name="publicValue">publicValue.</param>
         /// <param name="rotationInterval">rotationInterval.</param>
+        /// <param name="rotatorTargetWithCustomerFragment">For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key.</param>
         /// <param name="sharedBy">sharedBy.</param>
         /// <param name="targetVersions">targetVersions.</param>
         /// <param name="uscSyncAssociatedItems">for USC item, hold rotated-secrets that are associated to him for rotated-secret, holds the associated USCs.</param>
         /// <param name="withCustomerFragment">withCustomerFragment.</param>
-        public Item(DateTime accessDate = default(DateTime), string accessDateDisplay = default(string), string accessRequestStatus = default(string), bool autoRotate = default(bool), BastionsList bastionDetails = default(BastionsList), string certIssuerSignerKeyName = default(string), CertificateIssueInfo certificateIssueDetails = default(CertificateIssueInfo), string certificates = default(string), List<string> clientPermissions = default(List<string>), DateTime creationDate = default(DateTime), string customerFragmentId = default(string), bool deleteProtection = default(bool), DateTime deletionDate = default(DateTime), string displayId = default(string), FileDownloadInstructions fileDownload = default(FileDownloadInstructions), List<GatewayDetailsForItemReplyObj> gatewayDetails = default(List<GatewayDetailsForItemReplyObj>), bool isAccessRequestEnabled = default(bool), bool isEnabled = default(bool), long itemAccessibility = default(long), List<ItemCustomFieldsDetails> itemCustomFieldsDetails = default(List<ItemCustomFieldsDetails>), ItemGeneralInfo itemGeneralInfo = default(ItemGeneralInfo), long itemId = default(long), string itemMetadata = default(string), string itemName = default(string), long itemSize = default(long), string itemState = default(string), string itemSubType = default(string), List<string> itemTags = default(List<string>), List<ItemTargetAssociation> itemTargetsAssoc = default(List<ItemTargetAssociation>), string itemType = default(string), List<ItemVersion> itemVersions = default(List<ItemVersion>), string lastAccessRequestStatus = default(string), DateTime lastRotationDate = default(DateTime), int lastVersion = default(int), LinkedDetails linkedDetails = default(LinkedDetails), LockingInfo lockingInfo = default(LockingInfo), DateTime modificationDate = default(DateTime), DateTime nextRotationDate = default(DateTime), string protectionKeyName = default(string), string protectionKeyType = default(string), string publicValue = default(string), long rotationInterval = default(long), RuleAssigner sharedBy = default(RuleAssigner), List<TargetItemVersion> targetVersions = default(List<TargetItemVersion>), List<ItemUSCSyncAssociation> uscSyncAssociatedItems = default(List<ItemUSCSyncAssociation>), bool withCustomerFragment = default(bool))
+        public Item(DateTime accessDate = default(DateTime), string accessDateDisplay = default(string), string accessRequestStatus = default(string), bool autoRotate = default(bool), BastionsList bastionDetails = default(BastionsList), string certIssuerScepRaKeyName = default(string), string certIssuerSignerKeyName = default(string), CertificateIssueInfo certificateIssueDetails = default(CertificateIssueInfo), string certificates = default(string), List<string> clientPermissions = default(List<string>), DateTime creationDate = default(DateTime), string customerFragmentId = default(string), bool deleteProtection = default(bool), DateTime deletionDate = default(DateTime), string displayId = default(string), FileDownloadInstructions fileDownload = default(FileDownloadInstructions), List<GatewayDetailsForItemReplyObj> gatewayDetails = default(List<GatewayDetailsForItemReplyObj>), bool isAccessRequestEnabled = default(bool), bool isEnabled = default(bool), long itemAccessibility = default(long), List<ItemCustomFieldsDetails> itemCustomFieldsDetails = default(List<ItemCustomFieldsDetails>), ItemGeneralInfo itemGeneralInfo = default(ItemGeneralInfo), long itemId = default(long), string itemMetadata = default(string), string itemName = default(string), long itemSize = default(long), string itemState = default(string), string itemSubType = default(string), List<string> itemTags = default(List<string>), List<ItemTargetAssociation> itemTargetsAssoc = default(List<ItemTargetAssociation>), string itemType = default(string), List<ItemVersion> itemVersions = default(List<ItemVersion>), string lastAccessRequestStatus = default(string), DateTime lastRotationDate = default(DateTime), int lastVersion = default(int), LinkedDetails linkedDetails = default(LinkedDetails), LockingInfo lockingInfo = default(LockingInfo), DateTime modificationDate = default(DateTime), DateTime nextRotationDate = default(DateTime), string protectionKeyName = default(string), string protectionKeyType = default(string), string publicValue = default(string), long rotationInterval = default(long), bool rotatorTargetWithCustomerFragment = default(bool), RuleAssigner sharedBy = default(RuleAssigner), List<TargetItemVersion> targetVersions = default(List<TargetItemVersion>), List<ItemUSCSyncAssociation> uscSyncAssociatedItems = default(List<ItemUSCSyncAssociation>), bool withCustomerFragment = default(bool))
         {
             this.AccessDate = accessDate;
             this.AccessDateDisplay = accessDateDisplay;
             this.AccessRequestStatus = accessRequestStatus;
             this.AutoRotate = autoRotate;
             this.BastionDetails = bastionDetails;
+            this.CertIssuerScepRaKeyName = certIssuerScepRaKeyName;
             this.CertIssuerSignerKeyName = certIssuerSignerKeyName;
             this.CertificateIssueDetails = certificateIssueDetails;
             this.Certificates = certificates;
@@ -125,6 +128,7 @@ namespace akeyless.Model
             this.ProtectionKeyType = protectionKeyType;
             this.PublicValue = publicValue;
             this.RotationInterval = rotationInterval;
+            this.RotatorTargetWithCustomerFragment = rotatorTargetWithCustomerFragment;
             this.SharedBy = sharedBy;
             this.TargetVersions = targetVersions;
             this.UscSyncAssociatedItems = uscSyncAssociatedItems;
@@ -160,6 +164,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "bastion_details", EmitDefaultValue = false)]
         public BastionsList BastionDetails { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CertIssuerScepRaKeyName
+        /// </summary>
+        [DataMember(Name = "cert_issuer_scep_ra_key_name", EmitDefaultValue = false)]
+        public string CertIssuerScepRaKeyName { get; set; }
 
         /// <summary>
         /// Gets or Sets CertIssuerSignerKeyName
@@ -385,6 +395,13 @@ namespace akeyless.Model
         public long RotationInterval { get; set; }
 
         /// <summary>
+        /// For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key
+        /// </summary>
+        /// <value>For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key</value>
+        [DataMember(Name = "rotator_target_with_customer_fragment", EmitDefaultValue = true)]
+        public bool RotatorTargetWithCustomerFragment { get; set; }
+
+        /// <summary>
         /// Gets or Sets SharedBy
         /// </summary>
         [DataMember(Name = "shared_by", EmitDefaultValue = false)]
@@ -422,6 +439,7 @@ namespace akeyless.Model
             sb.Append("  AccessRequestStatus: ").Append(AccessRequestStatus).Append("\n");
             sb.Append("  AutoRotate: ").Append(AutoRotate).Append("\n");
             sb.Append("  BastionDetails: ").Append(BastionDetails).Append("\n");
+            sb.Append("  CertIssuerScepRaKeyName: ").Append(CertIssuerScepRaKeyName).Append("\n");
             sb.Append("  CertIssuerSignerKeyName: ").Append(CertIssuerSignerKeyName).Append("\n");
             sb.Append("  CertificateIssueDetails: ").Append(CertificateIssueDetails).Append("\n");
             sb.Append("  Certificates: ").Append(Certificates).Append("\n");
@@ -459,6 +477,7 @@ namespace akeyless.Model
             sb.Append("  ProtectionKeyType: ").Append(ProtectionKeyType).Append("\n");
             sb.Append("  PublicValue: ").Append(PublicValue).Append("\n");
             sb.Append("  RotationInterval: ").Append(RotationInterval).Append("\n");
+            sb.Append("  RotatorTargetWithCustomerFragment: ").Append(RotatorTargetWithCustomerFragment).Append("\n");
             sb.Append("  SharedBy: ").Append(SharedBy).Append("\n");
             sb.Append("  TargetVersions: ").Append(TargetVersions).Append("\n");
             sb.Append("  UscSyncAssociatedItems: ").Append(UscSyncAssociatedItems).Append("\n");

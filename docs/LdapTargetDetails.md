@@ -5,6 +5,7 @@ LdapTargetDetails
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **ImplementationType** | **string** |  | [optional] 
 **LdapAudience** | **string** |  | [optional] 
 **LdapBindDn** | **string** |  | [optional] 

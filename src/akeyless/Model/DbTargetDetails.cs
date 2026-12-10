@@ -54,12 +54,13 @@ namespace akeyless.Model
         /// <param name="dbTenantId">dbTenantId.</param>
         /// <param name="dbUserName">dbUserName.</param>
         /// <param name="enableMtls">(Optional) EnableMTLS defines if mutual TLS will be used to connect to DB.</param>
+        /// <param name="oracleStandbyDetails">oracleStandbyDetails.</param>
         /// <param name="oracleWalletDetails">oracleWalletDetails.</param>
         /// <param name="sfAccount">sfAccount.</param>
         /// <param name="skipServerNameValidation">(Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \&quot;skip hostname validation\&quot;; MySQL treats empty as false..</param>
         /// <param name="sslConnectionCertificate">(Optional) SSLConnectionCertificate defines the certificate for SSL connection. Must be base64 certificate loaded by UI using file loader field.</param>
         /// <param name="sslConnectionMode">(Optional) SSLConnectionMode defines if SSL mode will be used to connect to DB.</param>
-        public DbTargetDetails(string clientCertificate = default(string), string clientKeyPassphrase = default(string), string clientPrivateKey = default(string), string cloudServiceProvider = default(string), bool clusterMode = default(bool), string connectionType = default(string), string dbClientId = default(string), string dbClientSecret = default(string), string dbHostName = default(string), string dbName = default(string), string dbPort = default(string), string dbPrivateKey = default(string), string dbPrivateKeyPassphrase = default(string), string dbPwd = default(string), string dbServerCertificates = default(string), string dbServerName = default(string), string dbTenantId = default(string), string dbUserName = default(string), bool enableMtls = default(bool), WalletDetails oracleWalletDetails = default(WalletDetails), string sfAccount = default(string), string skipServerNameValidation = default(string), string sslConnectionCertificate = default(string), bool sslConnectionMode = default(bool))
+        public DbTargetDetails(string clientCertificate = default(string), string clientKeyPassphrase = default(string), string clientPrivateKey = default(string), string cloudServiceProvider = default(string), bool clusterMode = default(bool), string connectionType = default(string), string dbClientId = default(string), string dbClientSecret = default(string), string dbHostName = default(string), string dbName = default(string), string dbPort = default(string), string dbPrivateKey = default(string), string dbPrivateKeyPassphrase = default(string), string dbPwd = default(string), string dbServerCertificates = default(string), string dbServerName = default(string), string dbTenantId = default(string), string dbUserName = default(string), bool enableMtls = default(bool), OracleStandbyDetails oracleStandbyDetails = default(OracleStandbyDetails), WalletDetails oracleWalletDetails = default(WalletDetails), string sfAccount = default(string), string skipServerNameValidation = default(string), string sslConnectionCertificate = default(string), bool sslConnectionMode = default(bool))
         {
             this.ClientCertificate = clientCertificate;
             this.ClientKeyPassphrase = clientKeyPassphrase;
@@ -80,6 +81,7 @@ namespace akeyless.Model
             this.DbTenantId = dbTenantId;
             this.DbUserName = dbUserName;
             this.EnableMtls = enableMtls;
+            this.OracleStandbyDetails = oracleStandbyDetails;
             this.OracleWalletDetails = oracleWalletDetails;
             this.SfAccount = sfAccount;
             this.SkipServerNameValidation = skipServerNameValidation;
@@ -209,6 +211,12 @@ namespace akeyless.Model
         public bool EnableMtls { get; set; }
 
         /// <summary>
+        /// Gets or Sets OracleStandbyDetails
+        /// </summary>
+        [DataMember(Name = "oracle_standby_details", EmitDefaultValue = false)]
+        public OracleStandbyDetails OracleStandbyDetails { get; set; }
+
+        /// <summary>
         /// Gets or Sets OracleWalletDetails
         /// </summary>
         [DataMember(Name = "oracle_wallet_details", EmitDefaultValue = false)]
@@ -268,6 +276,7 @@ namespace akeyless.Model
             sb.Append("  DbTenantId: ").Append(DbTenantId).Append("\n");
             sb.Append("  DbUserName: ").Append(DbUserName).Append("\n");
             sb.Append("  EnableMtls: ").Append(EnableMtls).Append("\n");
+            sb.Append("  OracleStandbyDetails: ").Append(OracleStandbyDetails).Append("\n");
             sb.Append("  OracleWalletDetails: ").Append(OracleWalletDetails).Append("\n");
             sb.Append("  SfAccount: ").Append(SfAccount).Append("\n");
             sb.Append("  SkipServerNameValidation: ").Append(SkipServerNameValidation).Append("\n");

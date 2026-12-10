@@ -41,6 +41,7 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="CreateWebTarget" /> class.
         /// </summary>
         /// <param name="comment">Deprecated - use description.</param>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="key">The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used).</param>
@@ -52,7 +53,7 @@ namespace akeyless.Model
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="url">The url.</param>
-        public CreateWebTarget(string comment = default(string), string description = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string url = default(string))
+        public CreateWebTarget(string comment = default(string), Dictionary<string, string> customField = default(Dictionary<string, string>), string description = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string url = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -61,6 +62,7 @@ namespace akeyless.Model
             }
             this.Name = name;
             this.Comment = comment;
+            this.CustomField = customField;
             this.Description = description;
             this.Json = json;
             this.Key = key;
@@ -79,6 +81,13 @@ namespace akeyless.Model
         /// <value>Deprecated - use description</value>
         [DataMember(Name = "comment", EmitDefaultValue = false)]
         public string Comment { get; set; }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Description of the object
@@ -166,6 +175,7 @@ namespace akeyless.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CreateWebTarget {\n");
             sb.Append("  Comment: ").Append(Comment).Append("\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");
             sb.Append("  Key: ").Append(Key).Append("\n");

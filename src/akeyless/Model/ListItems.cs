@@ -37,7 +37,8 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="accessibility">for personal password manager (default to &quot;regular&quot;).</param>
         /// <param name="advancedFilter">Filter by item name/username/website or part of it.</param>
-        /// <param name="araOnly">Filter by items with ARA functionality enabled (default to false).</param>
+        /// <param name="aiConnectorOnly">Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which - -minimal-view cannot reveal because it omits the marker. (default to false).</param>
+        /// <param name="araOnly">Filter by AI connectors that an ARA rule lets the caller use (default to false).</param>
         /// <param name="autoPagination">Retrieve all items using pagination, when disabled retrieving only first 1000 items (default to &quot;enabled&quot;).</param>
         /// <param name="currentFolder">List only items in the current folder (excludes subfolders) (default to false).</param>
         /// <param name="filter">Filter by item name or part of it.</param>
@@ -47,16 +48,17 @@ namespace akeyless.Model
         /// <param name="paginationToken">Next page reference.</param>
         /// <param name="path">Path to folder.</param>
         /// <param name="sraOnly">Filter by items with SRA functionality enabled (default to false).</param>
-        /// <param name="subTypes">subTypes.</param>
+        /// <param name="subTypes">The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type..</param>
         /// <param name="tag">Filter by item tag.</param>
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="type">The item types list of the requested items. In case it is empty, all types of items will be returned. options: [key, static-secret, dynamic-secret, classic-key].</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
-        public ListItems(string accessibility = @"regular", string advancedFilter = default(string), bool araOnly = false, string autoPagination = @"enabled", bool currentFolder = false, string filter = default(string), bool json = false, bool minimalView = default(bool), long modifiedAfter = default(long), string paginationToken = default(string), string path = default(string), bool sraOnly = false, List<string> subTypes = default(List<string>), string tag = default(string), string token = default(string), List<string> type = default(List<string>), string uidToken = default(string))
+        public ListItems(string accessibility = @"regular", string advancedFilter = default(string), bool aiConnectorOnly = false, bool araOnly = false, string autoPagination = @"enabled", bool currentFolder = false, string filter = default(string), bool json = false, bool minimalView = default(bool), long modifiedAfter = default(long), string paginationToken = default(string), string path = default(string), bool sraOnly = false, List<string> subTypes = default(List<string>), string tag = default(string), string token = default(string), List<string> type = default(List<string>), string uidToken = default(string))
         {
             // use default value if no "accessibility" provided
             this.Accessibility = accessibility ?? @"regular";
             this.AdvancedFilter = advancedFilter;
+            this.AiConnectorOnly = aiConnectorOnly;
             this.AraOnly = araOnly;
             // use default value if no "autoPagination" provided
             this.AutoPagination = autoPagination ?? @"enabled";
@@ -90,9 +92,16 @@ namespace akeyless.Model
         public string AdvancedFilter { get; set; }
 
         /// <summary>
-        /// Filter by items with ARA functionality enabled
+        /// Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which - -minimal-view cannot reveal because it omits the marker.
         /// </summary>
-        /// <value>Filter by items with ARA functionality enabled</value>
+        /// <value>Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which - -minimal-view cannot reveal because it omits the marker.</value>
+        [DataMember(Name = "ai-connector-only", EmitDefaultValue = true)]
+        public bool AiConnectorOnly { get; set; }
+
+        /// <summary>
+        /// Filter by AI connectors that an ARA rule lets the caller use
+        /// </summary>
+        /// <value>Filter by AI connectors that an ARA rule lets the caller use</value>
         [DataMember(Name = "ara-only", EmitDefaultValue = true)]
         public bool AraOnly { get; set; }
 
@@ -160,8 +169,9 @@ namespace akeyless.Model
         public bool SraOnly { get; set; }
 
         /// <summary>
-        /// Gets or Sets SubTypes
+        /// The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.
         /// </summary>
+        /// <value>The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.</value>
         [DataMember(Name = "sub-types", EmitDefaultValue = false)]
         public List<string> SubTypes { get; set; }
 
@@ -203,6 +213,7 @@ namespace akeyless.Model
             sb.Append("class ListItems {\n");
             sb.Append("  Accessibility: ").Append(Accessibility).Append("\n");
             sb.Append("  AdvancedFilter: ").Append(AdvancedFilter).Append("\n");
+            sb.Append("  AiConnectorOnly: ").Append(AiConnectorOnly).Append("\n");
             sb.Append("  AraOnly: ").Append(AraOnly).Append("\n");
             sb.Append("  AutoPagination: ").Append(AutoPagination).Append("\n");
             sb.Append("  CurrentFolder: ").Append(CurrentFolder).Append("\n");

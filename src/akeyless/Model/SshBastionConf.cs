@@ -35,17 +35,59 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SshBastionConf" /> class.
         /// </summary>
+        /// <param name="allowAgentForwarding">Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false).</param>
+        /// <param name="allowPortForwarding">Allow SSH port forwarding through the bastion (default false).</param>
+        /// <param name="captureKeystrokes">Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false).</param>
+        /// <param name="captureOutput">Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded (default true).</param>
         /// <param name="hideSessionRecording">hideSessionRecording.</param>
         /// <param name="kexalgs">kexalgs.</param>
         /// <param name="logForwarding">logForwarding.</param>
+        /// <param name="maskPatterns">Additional RE2 regular expressions for redacting values from SSH session logs.</param>
+        /// <param name="maskSecrets">Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true).</param>
+        /// <param name="recordingLocked">Recording settings fixed by a bastion&#39;s deployment configuration, shown read only. Ignored on update.</param>
         /// <param name="sessionTermination">sessionTermination.</param>
-        public SshBastionConf(bool hideSessionRecording = default(bool), string kexalgs = default(string), LogForwardingConfigPart logForwarding = default(LogForwardingConfigPart), SshBastionSessionTermination sessionTermination = default(SshBastionSessionTermination))
+        public SshBastionConf(bool allowAgentForwarding = default(bool), bool allowPortForwarding = default(bool), bool captureKeystrokes = default(bool), bool captureOutput = default(bool), bool hideSessionRecording = default(bool), string kexalgs = default(string), LogForwardingConfigPart logForwarding = default(LogForwardingConfigPart), List<string> maskPatterns = default(List<string>), bool maskSecrets = default(bool), List<string> recordingLocked = default(List<string>), SshBastionSessionTermination sessionTermination = default(SshBastionSessionTermination))
         {
+            this.AllowAgentForwarding = allowAgentForwarding;
+            this.AllowPortForwarding = allowPortForwarding;
+            this.CaptureKeystrokes = captureKeystrokes;
+            this.CaptureOutput = captureOutput;
             this.HideSessionRecording = hideSessionRecording;
             this.Kexalgs = kexalgs;
             this.LogForwarding = logForwarding;
+            this.MaskPatterns = maskPatterns;
+            this.MaskSecrets = maskSecrets;
+            this.RecordingLocked = recordingLocked;
             this.SessionTermination = sessionTermination;
         }
+
+        /// <summary>
+        /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+        /// </summary>
+        /// <value>Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)</value>
+        [DataMember(Name = "allow_agent_forwarding", EmitDefaultValue = true)]
+        public bool AllowAgentForwarding { get; set; }
+
+        /// <summary>
+        /// Allow SSH port forwarding through the bastion (default false)
+        /// </summary>
+        /// <value>Allow SSH port forwarding through the bastion (default false)</value>
+        [DataMember(Name = "allow_port_forwarding", EmitDefaultValue = true)]
+        public bool AllowPortForwarding { get; set; }
+
+        /// <summary>
+        /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+        /// </summary>
+        /// <value>Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)</value>
+        [DataMember(Name = "capture_keystrokes", EmitDefaultValue = true)]
+        public bool CaptureKeystrokes { get; set; }
+
+        /// <summary>
+        /// Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+        /// </summary>
+        /// <value>Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)</value>
+        [DataMember(Name = "capture_output", EmitDefaultValue = true)]
+        public bool CaptureOutput { get; set; }
 
         /// <summary>
         /// Gets or Sets HideSessionRecording
@@ -66,6 +108,27 @@ namespace akeyless.Model
         public LogForwardingConfigPart LogForwarding { get; set; }
 
         /// <summary>
+        /// Additional RE2 regular expressions for redacting values from SSH session logs
+        /// </summary>
+        /// <value>Additional RE2 regular expressions for redacting values from SSH session logs</value>
+        [DataMember(Name = "mask_patterns", EmitDefaultValue = false)]
+        public List<string> MaskPatterns { get; set; }
+
+        /// <summary>
+        /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+        /// </summary>
+        /// <value>Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)</value>
+        [DataMember(Name = "mask_secrets", EmitDefaultValue = true)]
+        public bool MaskSecrets { get; set; }
+
+        /// <summary>
+        /// Recording settings fixed by a bastion&#39;s deployment configuration, shown read only. Ignored on update
+        /// </summary>
+        /// <value>Recording settings fixed by a bastion&#39;s deployment configuration, shown read only. Ignored on update</value>
+        [DataMember(Name = "recording_locked", EmitDefaultValue = false)]
+        public List<string> RecordingLocked { get; set; }
+
+        /// <summary>
         /// Gets or Sets SessionTermination
         /// </summary>
         [DataMember(Name = "session_termination", EmitDefaultValue = false)]
@@ -79,9 +142,16 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SshBastionConf {\n");
+            sb.Append("  AllowAgentForwarding: ").Append(AllowAgentForwarding).Append("\n");
+            sb.Append("  AllowPortForwarding: ").Append(AllowPortForwarding).Append("\n");
+            sb.Append("  CaptureKeystrokes: ").Append(CaptureKeystrokes).Append("\n");
+            sb.Append("  CaptureOutput: ").Append(CaptureOutput).Append("\n");
             sb.Append("  HideSessionRecording: ").Append(HideSessionRecording).Append("\n");
             sb.Append("  Kexalgs: ").Append(Kexalgs).Append("\n");
             sb.Append("  LogForwarding: ").Append(LogForwarding).Append("\n");
+            sb.Append("  MaskPatterns: ").Append(MaskPatterns).Append("\n");
+            sb.Append("  MaskSecrets: ").Append(MaskSecrets).Append("\n");
+            sb.Append("  RecordingLocked: ").Append(RecordingLocked).Append("\n");
             sb.Append("  SessionTermination: ").Append(SessionTermination).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

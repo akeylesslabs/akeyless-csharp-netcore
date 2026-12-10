@@ -40,6 +40,7 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TargetUpdateF5BigIp" /> class.
         /// </summary>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -56,7 +57,7 @@ namespace akeyless.Model
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="url">F5 BIG-IP target URL.</param>
         /// <param name="username">F5 username with permission to manage certificate.</param>
-        public TargetUpdateF5BigIp(string deleteProtection = default(string), string description = default(string), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string password = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string url = default(string), string username = default(string))
+        public TargetUpdateF5BigIp(Dictionary<string, string> customField = default(Dictionary<string, string>), string deleteProtection = default(string), string description = default(string), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string password = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string url = default(string), string username = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -64,6 +65,7 @@ namespace akeyless.Model
                 throw new ArgumentNullException("name is a required property for TargetUpdateF5BigIp and cannot be null");
             }
             this.Name = name;
+            this.CustomField = customField;
             this.DeleteProtection = deleteProtection;
             this.Description = description;
             this.Json = json;
@@ -80,6 +82,13 @@ namespace akeyless.Model
             this.Url = url;
             this.Username = username;
         }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Protection from accidental deletion of this object [true/false]
@@ -200,6 +209,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TargetUpdateF5BigIp {\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  DeleteProtection: ").Append(DeleteProtection).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");

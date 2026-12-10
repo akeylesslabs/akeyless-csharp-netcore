@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Ca** | **List&lt;int&gt;** |  | [optional] 
 **ClientCert** | **List&lt;int&gt;** |  | [optional] 
 **ClientKey** | **List&lt;int&gt;** |  | [optional] 
+**K8sTargetId** | **long** |  | [optional] 
 **Namespace** | **string** |  | [optional] 
 **Password** | **string** |  | [optional] 
 **Server** | **string** |  | [optional] 

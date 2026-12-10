@@ -115,7 +115,7 @@ namespace akeyless.Model
         /// <param name="siUsersPathTemplate">Path location template for migrating users as Rotated Secrets e.g.: .../Users/{{COMPUTER_NAME}}/{{USERNAME}} (Relevant only for Server Inventory migration) (required).</param>
         /// <param name="skipDryRun">Skip dry-run validation for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration) (default to &quot;false&quot;).</param>
         /// <param name="targetLocation">Target location in Akeyless for imported secrets (required).</param>
-        /// <param name="targetName">Name of existing target to use to create the migration.</param>
+        /// <param name="targetName">Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations).</param>
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="type">Migration type (hashi/aws/gcp/k8s/azure_kv/conjur/active_directory/server_inventory/certificate).</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
@@ -769,9 +769,9 @@ namespace akeyless.Model
         public string TargetLocation { get; set; }
 
         /// <summary>
-        /// Name of existing target to use to create the migration
+        /// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
         /// </summary>
-        /// <value>Name of existing target to use to create the migration</value>
+        /// <value>Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)</value>
         [DataMember(Name = "target-name", EmitDefaultValue = false)]
         public string TargetName { get; set; }
 

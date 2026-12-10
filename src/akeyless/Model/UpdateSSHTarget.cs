@@ -40,6 +40,7 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateSSHTarget" /> class.
         /// </summary>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="host">SSH host name.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -59,7 +60,7 @@ namespace akeyless.Model
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="updateVersion">Deprecated.</param>
-        public UpdateSSHTarget(string description = default(string), string host = default(string), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string port = @"22", string privateKey = default(string), string privateKeyPassword = default(string), string rotateOnUnlock = default(string), string sshPassword = default(string), string sshUsername = default(string), string token = default(string), string uidToken = default(string), bool updateVersion = default(bool))
+        public UpdateSSHTarget(Dictionary<string, string> customField = default(Dictionary<string, string>), string description = default(string), string host = default(string), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string port = @"22", string privateKey = default(string), string privateKeyPassword = default(string), string rotateOnUnlock = default(string), string sshPassword = default(string), string sshUsername = default(string), string token = default(string), string uidToken = default(string), bool updateVersion = default(bool))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -67,6 +68,7 @@ namespace akeyless.Model
                 throw new ArgumentNullException("name is a required property for UpdateSSHTarget and cannot be null");
             }
             this.Name = name;
+            this.CustomField = customField;
             this.Description = description;
             this.Host = host;
             this.Json = json;
@@ -87,6 +89,13 @@ namespace akeyless.Model
             this.UidToken = uidToken;
             this.UpdateVersion = updateVersion;
         }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Description of the object
@@ -229,6 +238,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateSSHTarget {\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Host: ").Append(Host).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");

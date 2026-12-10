@@ -44,19 +44,20 @@ namespace akeyless.Model
         /// <param name="apiId">API ID to rotate (relevant only for rotator-type&#x3D;api-key).</param>
         /// <param name="apiKey">API key to rotate (relevant only for rotator-type&#x3D;api-key).</param>
         /// <param name="applicationId">Id of the azure app that hold the serect to be rotated (relevant only for rotator-type&#x3D;api-key).</param>
-        /// <param name="araEnabled">Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag..</param>
+        /// <param name="araEnabled">Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item..</param>
         /// <param name="authenticationCredentials">The credentials to connect with use-user-creds/use-target-creds (default to &quot;use-user-creds&quot;).</param>
         /// <param name="autoRotate">autoRotate.</param>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object (default to &quot;default_metadata&quot;).</param>
-        /// <param name="enableAgenticRuntimeAuthority">EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working..</param>
-        /// <param name="enableAiQuorum">Turns on AI Quorum checks for this item..</param>
+        /// <param name="enableAgenticRuntimeAuthority">Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item..</param>
+        /// <param name="enableAiQuorum">Deprecated, use update-item. Turns on AI Quorum checks for this item..</param>
         /// <param name="explicitlySetSa">If set, explicitly provide the storage account details [true/false] (default to &quot;false&quot;).</param>
         /// <param name="graceRotation">Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false].</param>
         /// <param name="graceRotationHour">The Hour of the grace rotation in UTC.</param>
         /// <param name="graceRotationInterval">The number of days to wait before deleting the old key (must be bigger than rotation-interval).</param>
         /// <param name="graceRotationTiming">When to create the new version relative to the rotation date [after/before].</param>
-        /// <param name="inputRule">Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
+        /// <param name="inputRule">Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
         /// <param name="itemCustomFields">Additional custom fields to associate with the item.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="keepPrevVersion">Whether to keep previous version [true/false]. If not set, use default according to account settings.</param>
@@ -67,13 +68,13 @@ namespace akeyless.Model
         /// <param name="maxVersions">Set the maximum number of versions, limited by the account settings defaults..</param>
         /// <param name="name">Rotated secret name (required).</param>
         /// <param name="newName">New item name.</param>
-        /// <param name="outputRule">Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
+        /// <param name="outputRule">Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
         /// <param name="password">The password for the user principal name to rotate (relevant only for rotator-type&#x3D;password).</param>
         /// <param name="passwordLength">The length of the password to be generated.</param>
         /// <param name="resourceGroupName">The resource group name (only relevant when explicitly-set-sa&#x3D;true).</param>
         /// <param name="resourceName">The name of the storage account (only relevant when explicitly-set-sa&#x3D;true).</param>
         /// <param name="rmTag">List of the existent tags that will be removed from this item.</param>
-        /// <param name="rotateAfterDisconnect">StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect..</param>
+        /// <param name="rotateAfterDisconnect">Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay].</param>
         /// <param name="rotateOnUnlock">Rotate this secret after it is unlocked.</param>
         /// <param name="rotationEventIn">How many days before the rotation of the item would you like to be notified.</param>
         /// <param name="rotationHour">rotationHour.</param>
@@ -93,7 +94,7 @@ namespace akeyless.Model
         /// <param name="useNumbers">Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false].</param>
         /// <param name="useSpecialCharacters">useSpecialCharacters.</param>
         /// <param name="username">The user principal name to rotate his password (relevant only for rotator-type&#x3D;password).</param>
-        public RotatedSecretUpdateAzure(List<string> addTag = default(List<string>), string apiId = default(string), string apiKey = default(string), string applicationId = default(string), bool araEnabled = default(bool), string authenticationCredentials = @"use-user-creds", string autoRotate = default(string), string deleteProtection = default(string), string description = @"default_metadata", bool enableAgenticRuntimeAuthority = default(bool), bool enableAiQuorum = default(bool), string explicitlySetSa = @"false", string graceRotation = default(string), int graceRotationHour = default(int), string graceRotationInterval = default(string), string graceRotationTiming = default(string), List<string> inputRule = default(List<string>), Dictionary<string, string> itemCustomFields = default(Dictionary<string, string>), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockDuringSraSession = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), List<string> outputRule = default(List<string>), string password = default(string), string passwordLength = default(string), string resourceGroupName = default(string), string resourceName = default(string), List<string> rmTag = default(List<string>), string rotateAfterDisconnect = default(string), string rotateOnUnlock = default(string), List<string> rotationEventIn = default(List<string>), int rotationHour = default(int), string rotationInterval = default(string), bool secureAccessDisableConcurrentConnections = default(bool), string secureAccessEnable = default(string), string secureAccessUrl = default(string), bool secureAccessWeb = false, bool secureAccessWebBrowsing = false, bool secureAccessWebProxy = false, bool skipDryRun = default(bool), string storageAccountKeyName = default(string), string token = default(string), string uidToken = default(string), string useCapitalLetters = default(string), string useLowerLetters = default(string), string useNumbers = default(string), string useSpecialCharacters = default(string), string username = default(string))
+        public RotatedSecretUpdateAzure(List<string> addTag = default(List<string>), string apiId = default(string), string apiKey = default(string), string applicationId = default(string), bool araEnabled = default(bool), string authenticationCredentials = @"use-user-creds", string autoRotate = default(string), Dictionary<string, string> customField = default(Dictionary<string, string>), string deleteProtection = default(string), string description = @"default_metadata", bool enableAgenticRuntimeAuthority = default(bool), bool enableAiQuorum = default(bool), string explicitlySetSa = @"false", string graceRotation = default(string), int graceRotationHour = default(int), string graceRotationInterval = default(string), string graceRotationTiming = default(string), List<string> inputRule = default(List<string>), Dictionary<string, string> itemCustomFields = default(Dictionary<string, string>), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockDuringSraSession = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), List<string> outputRule = default(List<string>), string password = default(string), string passwordLength = default(string), string resourceGroupName = default(string), string resourceName = default(string), List<string> rmTag = default(List<string>), string rotateAfterDisconnect = default(string), string rotateOnUnlock = default(string), List<string> rotationEventIn = default(List<string>), int rotationHour = default(int), string rotationInterval = default(string), bool secureAccessDisableConcurrentConnections = default(bool), string secureAccessEnable = default(string), string secureAccessUrl = default(string), bool secureAccessWeb = false, bool secureAccessWebBrowsing = false, bool secureAccessWebProxy = false, bool skipDryRun = default(bool), string storageAccountKeyName = default(string), string token = default(string), string uidToken = default(string), string useCapitalLetters = default(string), string useLowerLetters = default(string), string useNumbers = default(string), string useSpecialCharacters = default(string), string username = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -109,6 +110,7 @@ namespace akeyless.Model
             // use default value if no "authenticationCredentials" provided
             this.AuthenticationCredentials = authenticationCredentials ?? @"use-user-creds";
             this.AutoRotate = autoRotate;
+            this.CustomField = customField;
             this.DeleteProtection = deleteProtection;
             // use default value if no "description" provided
             this.Description = description ?? @"default_metadata";
@@ -187,9 +189,9 @@ namespace akeyless.Model
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+        /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
         /// </summary>
-        /// <value>Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.</value>
+        /// <value>Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.</value>
         [DataMember(Name = "ara-enabled", EmitDefaultValue = true)]
         public bool AraEnabled { get; set; }
 
@@ -207,6 +209,13 @@ namespace akeyless.Model
         public string AutoRotate { get; set; }
 
         /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
+
+        /// <summary>
         /// Protection from accidental deletion of this object [true/false]
         /// </summary>
         /// <value>Protection from accidental deletion of this object [true/false]</value>
@@ -221,16 +230,16 @@ namespace akeyless.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+        /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
         /// </summary>
-        /// <value>EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.</value>
+        /// <value>Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.</value>
         [DataMember(Name = "enable-agentic-runtime-authority", EmitDefaultValue = true)]
         public bool EnableAgenticRuntimeAuthority { get; set; }
 
         /// <summary>
-        /// Turns on AI Quorum checks for this item.
+        /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
         /// </summary>
-        /// <value>Turns on AI Quorum checks for this item.</value>
+        /// <value>Deprecated, use update-item. Turns on AI Quorum checks for this item.</value>
         [DataMember(Name = "enable-ai-quorum", EmitDefaultValue = true)]
         public bool EnableAiQuorum { get; set; }
 
@@ -270,9 +279,9 @@ namespace akeyless.Model
         public string GraceRotationTiming { get; set; }
 
         /// <summary>
-        /// Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
+        /// Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
         /// </summary>
-        /// <value>Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
+        /// <value>Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
         [DataMember(Name = "input-rule", EmitDefaultValue = false)]
         public List<string> InputRule { get; set; }
 
@@ -346,9 +355,9 @@ namespace akeyless.Model
         public string NewName { get; set; }
 
         /// <summary>
-        /// Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+        /// Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
         /// </summary>
-        /// <value>Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
+        /// <value>Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
         [DataMember(Name = "output-rule", EmitDefaultValue = false)]
         public List<string> OutputRule { get; set; }
 
@@ -388,9 +397,9 @@ namespace akeyless.Model
         public List<string> RmTag { get; set; }
 
         /// <summary>
-        /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+        /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
         /// </summary>
-        /// <value>StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.</value>
+        /// <value>Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]</value>
         [DataMember(Name = "rotate-after-disconnect", EmitDefaultValue = false)]
         public string RotateAfterDisconnect { get; set; }
 
@@ -542,6 +551,7 @@ namespace akeyless.Model
             sb.Append("  AraEnabled: ").Append(AraEnabled).Append("\n");
             sb.Append("  AuthenticationCredentials: ").Append(AuthenticationCredentials).Append("\n");
             sb.Append("  AutoRotate: ").Append(AutoRotate).Append("\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  DeleteProtection: ").Append(DeleteProtection).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  EnableAgenticRuntimeAuthority: ").Append(EnableAgenticRuntimeAuthority).Append("\n");

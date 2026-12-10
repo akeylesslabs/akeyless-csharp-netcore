@@ -35,15 +35,23 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="F5BigIpTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="password">F5 password.</param>
         /// <param name="url">F5 BIG-IP management URL.</param>
         /// <param name="username">F5 username with permission to manage certificates / users.</param>
-        public F5BigIpTargetDetails(string password = default(string), string url = default(string), string username = default(string))
+        public F5BigIpTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string password = default(string), string url = default(string), string username = default(string))
         {
+            this.CustomFields = customFields;
             this.Password = password;
             this.Url = url;
             this.Username = username;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// F5 password
@@ -74,6 +82,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class F5BigIpTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  Password: ").Append(Password).Append("\n");
             sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("  Username: ").Append(Username).Append("\n");

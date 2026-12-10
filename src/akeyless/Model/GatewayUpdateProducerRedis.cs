@@ -41,18 +41,18 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="GatewayUpdateProducerRedis" /> class.
         /// </summary>
         /// <param name="aclRules">A JSON array list of redis ACL rules to attach to the created user. For available rules see the ACL CAT command https://redis.io/commands/acl-cat By default the user will have permissions to read all keys &#39;[\&quot;~*\&quot;, \&quot;+@read\&quot;]&#39;.</param>
-        /// <param name="araEnabled">Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled..</param>
+        /// <param name="araEnabled">Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item..</param>
         /// <param name="customUsernameTemplate">Customize how temporary usernames are generated using go template.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
-        /// <param name="enableAgenticRuntimeAuthority">EnableAra is the documented spelling of AraEnabled; - -ara-enabled shipped first and stays as an undocumented alias..</param>
-        /// <param name="enableAiQuorum">Turns on AI Quorum checks for this item..</param>
+        /// <param name="enableAgenticRuntimeAuthority">Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item..</param>
+        /// <param name="enableAiQuorum">Deprecated, use update-item. Turns on AI Quorum checks for this item..</param>
         /// <param name="host">Redis Host (default to &quot;127.0.0.1&quot;).</param>
-        /// <param name="inputRule">Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout)..</param>
+        /// <param name="inputRule">Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
         /// <param name="itemCustomFields">Additional custom fields to associate with the item.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="name">Dynamic secret name (required).</param>
         /// <param name="newName">Dynamic secret name.</param>
-        /// <param name="outputRule">Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
+        /// <param name="outputRule">Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
         /// <param name="password">Redis Password.</param>
         /// <param name="passwordLength">The length of the password to be generated.</param>
         /// <param name="port">Redis Port (default to &quot;6379&quot;).</param>
@@ -120,9 +120,9 @@ namespace akeyless.Model
         public string AclRules { get; set; }
 
         /// <summary>
-        /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+        /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
         /// </summary>
-        /// <value>Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.</value>
+        /// <value>Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.</value>
         [DataMember(Name = "ara-enabled", EmitDefaultValue = true)]
         public bool? AraEnabled { get; set; }
 
@@ -141,16 +141,16 @@ namespace akeyless.Model
         public string DeleteProtection { get; set; }
 
         /// <summary>
-        /// EnableAra is the documented spelling of AraEnabled; - -ara-enabled shipped first and stays as an undocumented alias.
+        /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
         /// </summary>
-        /// <value>EnableAra is the documented spelling of AraEnabled; - -ara-enabled shipped first and stays as an undocumented alias.</value>
+        /// <value>Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.</value>
         [DataMember(Name = "enable-agentic-runtime-authority", EmitDefaultValue = true)]
         public bool? EnableAgenticRuntimeAuthority { get; set; }
 
         /// <summary>
-        /// Turns on AI Quorum checks for this item.
+        /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
         /// </summary>
-        /// <value>Turns on AI Quorum checks for this item.</value>
+        /// <value>Deprecated, use update-item. Turns on AI Quorum checks for this item.</value>
         [DataMember(Name = "enable-ai-quorum", EmitDefaultValue = true)]
         public bool? EnableAiQuorum { get; set; }
 
@@ -162,9 +162,9 @@ namespace akeyless.Model
         public string Host { get; set; }
 
         /// <summary>
-        /// Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+        /// Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
         /// </summary>
-        /// <value>Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).</value>
+        /// <value>Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
         [DataMember(Name = "input-rule", EmitDefaultValue = false)]
         public List<string> InputRule { get; set; }
 
@@ -197,9 +197,9 @@ namespace akeyless.Model
         public string NewName { get; set; }
 
         /// <summary>
-        /// Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+        /// Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
         /// </summary>
-        /// <value>Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
+        /// <value>Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
         [DataMember(Name = "output-rule", EmitDefaultValue = false)]
         public List<string> OutputRule { get; set; }
 

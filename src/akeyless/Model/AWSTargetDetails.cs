@@ -40,15 +40,17 @@ namespace akeyless.Model
         /// <param name="awsSecretAccessKey">awsSecretAccessKey.</param>
         /// <param name="awsSessionToken">awsSessionToken.</param>
         /// <param name="awsUserName">awsUserName.</param>
+        /// <param name="customFields">customFields.</param>
         /// <param name="gwCloudIdentityExternalIdOpt">gwCloudIdentityExternalIdOpt.</param>
         /// <param name="useGwCloudIdentity">useGwCloudIdentity.</param>
-        public AWSTargetDetails(string awsAccessKeyId = default(string), string awsRegion = default(string), string awsSecretAccessKey = default(string), string awsSessionToken = default(string), string awsUserName = default(string), AWSGatewayCloudIdentityExternalIdOpt gwCloudIdentityExternalIdOpt = default(AWSGatewayCloudIdentityExternalIdOpt), bool useGwCloudIdentity = default(bool))
+        public AWSTargetDetails(string awsAccessKeyId = default(string), string awsRegion = default(string), string awsSecretAccessKey = default(string), string awsSessionToken = default(string), string awsUserName = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), AWSGatewayCloudIdentityExternalIdOpt gwCloudIdentityExternalIdOpt = default(AWSGatewayCloudIdentityExternalIdOpt), bool useGwCloudIdentity = default(bool))
         {
             this.AwsAccessKeyId = awsAccessKeyId;
             this.AwsRegion = awsRegion;
             this.AwsSecretAccessKey = awsSecretAccessKey;
             this.AwsSessionToken = awsSessionToken;
             this.AwsUserName = awsUserName;
+            this.CustomFields = customFields;
             this.GwCloudIdentityExternalIdOpt = gwCloudIdentityExternalIdOpt;
             this.UseGwCloudIdentity = useGwCloudIdentity;
         }
@@ -84,6 +86,12 @@ namespace akeyless.Model
         public string AwsUserName { get; set; }
 
         /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
+
+        /// <summary>
         /// Gets or Sets GwCloudIdentityExternalIdOpt
         /// </summary>
         [DataMember(Name = "gw_cloud_identity_external_id_opt", EmitDefaultValue = false)]
@@ -108,6 +116,7 @@ namespace akeyless.Model
             sb.Append("  AwsSecretAccessKey: ").Append(AwsSecretAccessKey).Append("\n");
             sb.Append("  AwsSessionToken: ").Append(AwsSessionToken).Append("\n");
             sb.Append("  AwsUserName: ").Append(AwsUserName).Append("\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  GwCloudIdentityExternalIdOpt: ").Append(GwCloudIdentityExternalIdOpt).Append("\n");
             sb.Append("  UseGwCloudIdentity: ").Append(UseGwCloudIdentity).Append("\n");
             sb.Append("}\n");

@@ -40,14 +40,14 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RotatedSecretCreateDockerhub" /> class.
         /// </summary>
-        /// <param name="araEnabled">Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag..</param>
+        /// <param name="araEnabled">Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item..</param>
         /// <param name="authenticationCredentials">The credentials to connect with use-user-creds/use-target-creds (default to &quot;use-user-creds&quot;).</param>
         /// <param name="autoRotate">autoRotate.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
-        /// <param name="enableAgenticRuntimeAuthority">EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working..</param>
-        /// <param name="enableAiQuorum">Turns on AI Quorum checks for this item..</param>
-        /// <param name="inputRule">Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
+        /// <param name="enableAgenticRuntimeAuthority">Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item..</param>
+        /// <param name="enableAiQuorum">Deprecated, use update-item. Turns on AI Quorum checks for this item..</param>
+        /// <param name="inputRule">Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
         /// <param name="itemCustomFields">Additional custom fields to associate with the item.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="key">key.</param>
@@ -55,7 +55,7 @@ namespace akeyless.Model
         /// <param name="lockTtl">Lock TTL in minutes.</param>
         /// <param name="maxVersions">Set the maximum number of versions, limited by the account settings defaults..</param>
         /// <param name="name">Rotated secret name (required).</param>
-        /// <param name="outputRule">Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
+        /// <param name="outputRule">Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
         /// <param name="passwordLength">The length of the password to be generated.</param>
         /// <param name="rotateOnUnlock">Rotate this secret after it is unlocked.</param>
         /// <param name="rotationEventIn">How many days before the rotation of the item would you like to be notified.</param>
@@ -116,9 +116,9 @@ namespace akeyless.Model
         }
 
         /// <summary>
-        /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+        /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
         /// </summary>
-        /// <value>Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.</value>
+        /// <value>Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.</value>
         [DataMember(Name = "ara-enabled", EmitDefaultValue = true)]
         public bool AraEnabled { get; set; }
 
@@ -150,23 +150,23 @@ namespace akeyless.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+        /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
         /// </summary>
-        /// <value>EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.</value>
+        /// <value>Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.</value>
         [DataMember(Name = "enable-agentic-runtime-authority", EmitDefaultValue = true)]
         public bool EnableAgenticRuntimeAuthority { get; set; }
 
         /// <summary>
-        /// Turns on AI Quorum checks for this item.
+        /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
         /// </summary>
-        /// <value>Turns on AI Quorum checks for this item.</value>
+        /// <value>Deprecated, use update-item. Turns on AI Quorum checks for this item.</value>
         [DataMember(Name = "enable-ai-quorum", EmitDefaultValue = true)]
         public bool EnableAiQuorum { get; set; }
 
         /// <summary>
-        /// Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
+        /// Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
         /// </summary>
-        /// <value>Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
+        /// <value>Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
         [DataMember(Name = "input-rule", EmitDefaultValue = false)]
         public List<string> InputRule { get; set; }
 
@@ -219,9 +219,9 @@ namespace akeyless.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+        /// Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
         /// </summary>
-        /// <value>Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
+        /// <value>Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
         [DataMember(Name = "output-rule", EmitDefaultValue = false)]
         public List<string> OutputRule { get; set; }
 

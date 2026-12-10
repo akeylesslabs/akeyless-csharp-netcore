@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Certificate** | **string** | SSL CA certificate in base64 encoding generated from a trusted Certificate Authority (CA) | [optional] 
 **ConnectionType** | **string** | Type of connection to Windows Server [credentials/parent-target] | [optional] [default to "credentials"]
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **Description** | **string** | Description of the object | [optional] 
 **Domain** | **string** | User domain name | [optional] 
 **Hostname** | **string** | Server hostname | 

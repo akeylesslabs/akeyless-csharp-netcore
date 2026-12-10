@@ -42,17 +42,17 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="providerType">providerType.</param>
         /// <param name="accessibility">for personal password manager (default to &quot;regular&quot;).</param>
-        /// <param name="araEnabled">Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag..</param>
+        /// <param name="araEnabled">Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item..</param>
         /// <param name="changeEvent">Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret).</param>
-        /// <param name="customField">For Password Management use, additional fields.</param>
+        /// <param name="customField">Additional fields, for type &#39;password&#39; or for a json/key-value format secret.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
-        /// <param name="enableAgenticRuntimeAuthority">EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working..</param>
-        /// <param name="enableAiQuorum">Turns on AI Quorum checks for this item..</param>
+        /// <param name="enableAgenticRuntimeAuthority">Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item..</param>
+        /// <param name="enableAiQuorum">Deprecated, use update-item. Turns on AI Quorum checks for this item..</param>
         /// <param name="format">Secret format [text/json/key-value] (relevant only for type &#39;generic&#39;) (default to &quot;text&quot;).</param>
         /// <param name="hostProvider">Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items..</param>
         /// <param name="injectUrl">For Password Management use, reflect the website context.</param>
-        /// <param name="inputRule">Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
+        /// <param name="inputRule">Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input).</param>
         /// <param name="itemCustomFields">Additional custom fields to associate with the item.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="lockDuringSraSession">Lock this secret for read/update while an SRA session is active.</param>
@@ -62,7 +62,7 @@ namespace akeyless.Model
         /// <param name="metadata">Deprecated - use description.</param>
         /// <param name="multilineValue">The provided value is a multiline value (separated by &#39;\\n&#39;).</param>
         /// <param name="name">Secret name (required).</param>
-        /// <param name="outputRule">Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
+        /// <param name="outputRule">Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets).</param>
         /// <param name="password">For Password Management use, additional fields.</param>
         /// <param name="protectionKey">The name of a key that used to encrypt the secret value (if empty, the account default protectionKey key will be used).</param>
         /// <param name="secureAccessBastionIssuer">Deprecated. use secure-access-certificate-issuer.</param>
@@ -159,9 +159,9 @@ namespace akeyless.Model
         public string Accessibility { get; set; }
 
         /// <summary>
-        /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+        /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
         /// </summary>
-        /// <value>Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.</value>
+        /// <value>Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.</value>
         [DataMember(Name = "ara-enabled", EmitDefaultValue = true)]
         public bool? AraEnabled { get; set; }
 
@@ -173,9 +173,9 @@ namespace akeyless.Model
         public string ChangeEvent { get; set; }
 
         /// <summary>
-        /// For Password Management use, additional fields
+        /// Additional fields, for type &#39;password&#39; or for a json/key-value format secret
         /// </summary>
-        /// <value>For Password Management use, additional fields</value>
+        /// <value>Additional fields, for type &#39;password&#39; or for a json/key-value format secret</value>
         [DataMember(Name = "custom-field", EmitDefaultValue = false)]
         public Dictionary<string, string> CustomField { get; set; }
 
@@ -194,16 +194,16 @@ namespace akeyless.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+        /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
         /// </summary>
-        /// <value>EnableAra is the documented spelling of AraEnabled. Both set the same field; - -ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.</value>
+        /// <value>Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.</value>
         [DataMember(Name = "enable-agentic-runtime-authority", EmitDefaultValue = true)]
         public bool? EnableAgenticRuntimeAuthority { get; set; }
 
         /// <summary>
-        /// Turns on AI Quorum checks for this item.
+        /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
         /// </summary>
-        /// <value>Turns on AI Quorum checks for this item.</value>
+        /// <value>Deprecated, use update-item. Turns on AI Quorum checks for this item.</value>
         [DataMember(Name = "enable-ai-quorum", EmitDefaultValue = true)]
         public bool? EnableAiQuorum { get; set; }
 
@@ -229,9 +229,9 @@ namespace akeyless.Model
         public List<string> InjectUrl { get; set; }
 
         /// <summary>
-        /// Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
+        /// Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
         /// </summary>
-        /// <value>Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
+        /// <value>Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)</value>
         [DataMember(Name = "input-rule", EmitDefaultValue = false)]
         public List<string> InputRule { get; set; }
 
@@ -299,9 +299,9 @@ namespace akeyless.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+        /// Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
         /// </summary>
-        /// <value>Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
+        /// <value>Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)</value>
         [DataMember(Name = "output-rule", EmitDefaultValue = false)]
         public List<string> OutputRule { get; set; }
 

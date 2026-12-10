@@ -27,7 +27,7 @@ using OpenAPIDateConverter = akeyless.Client.OpenAPIDateConverter;
 namespace akeyless.Model
 {
     /// <summary>
-    /// GenerateIntermediateCAOutput
+    /// The SCEP URL is not returned: build it as &lt;device-reachable Gateway URL&gt;/scep/&lt;issuer_display_id&gt;.
     /// </summary>
     [DataContract(Name = "GenerateIntermediateCAOutput")]
     public partial class GenerateIntermediateCAOutput : IValidatableObject
@@ -35,25 +35,17 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GenerateIntermediateCAOutput" /> class.
         /// </summary>
-        /// <param name="certificateName">certificateName.</param>
         /// <param name="issuerDisplayId">issuerDisplayId.</param>
         /// <param name="issuerName">issuerName.</param>
         /// <param name="keyName">keyName.</param>
-        /// <param name="scepUrl">scepUrl.</param>
-        public GenerateIntermediateCAOutput(string certificateName = default(string), string issuerDisplayId = default(string), string issuerName = default(string), string keyName = default(string), string scepUrl = default(string))
+        /// <param name="raKeyName">raKeyName.</param>
+        public GenerateIntermediateCAOutput(string issuerDisplayId = default(string), string issuerName = default(string), string keyName = default(string), string raKeyName = default(string))
         {
-            this.CertificateName = certificateName;
             this.IssuerDisplayId = issuerDisplayId;
             this.IssuerName = issuerName;
             this.KeyName = keyName;
-            this.ScepUrl = scepUrl;
+            this.RaKeyName = raKeyName;
         }
-
-        /// <summary>
-        /// Gets or Sets CertificateName
-        /// </summary>
-        [DataMember(Name = "certificate_name", EmitDefaultValue = false)]
-        public string CertificateName { get; set; }
 
         /// <summary>
         /// Gets or Sets IssuerDisplayId
@@ -74,10 +66,10 @@ namespace akeyless.Model
         public string KeyName { get; set; }
 
         /// <summary>
-        /// Gets or Sets ScepUrl
+        /// Gets or Sets RaKeyName
         /// </summary>
-        [DataMember(Name = "scep_url", EmitDefaultValue = false)]
-        public string ScepUrl { get; set; }
+        [DataMember(Name = "ra_key_name", EmitDefaultValue = false)]
+        public string RaKeyName { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -87,11 +79,10 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GenerateIntermediateCAOutput {\n");
-            sb.Append("  CertificateName: ").Append(CertificateName).Append("\n");
             sb.Append("  IssuerDisplayId: ").Append(IssuerDisplayId).Append("\n");
             sb.Append("  IssuerName: ").Append(IssuerName).Append("\n");
             sb.Append("  KeyName: ").Append(KeyName).Append("\n");
-            sb.Append("  ScepUrl: ").Append(ScepUrl).Append("\n");
+            sb.Append("  RaKeyName: ").Append(RaKeyName).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

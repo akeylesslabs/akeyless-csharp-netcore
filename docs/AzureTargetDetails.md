@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **AzureTenantId** | **string** |  | [optional] 
 **AzureUsername** | **string** |  | [optional] 
 **ConnectionType** | **string** |  | [optional] 
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **ExpirationDate** | **DateTime** |  | [optional] 
 **GraceRotatedSecretKey** | **string** |  | [optional] 
 **UseGwCloudIdentity** | **bool** |  | [optional] 

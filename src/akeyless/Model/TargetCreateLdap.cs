@@ -42,6 +42,7 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="bindDn">Bind DN (required).</param>
         /// <param name="bindDnPassword">Bind DN Password (required).</param>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -58,7 +59,7 @@ namespace akeyless.Model
         /// <param name="tokenExpiration">Token expiration.</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="username">Username returned for Rotated Secrets. Use the format required by your application, such as sAMAccountName, with or without the domain..</param>
-        public TargetCreateLdap(string bindDn = default(string), string bindDnPassword = default(string), string deleteProtection = default(string), string description = default(string), bool json = false, string key = default(string), string ldapCaCert = default(string), string ldapUrl = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string serverType = @"OpenLDAP", string token = default(string), string tokenExpiration = default(string), string uidToken = default(string), string username = default(string))
+        public TargetCreateLdap(string bindDn = default(string), string bindDnPassword = default(string), Dictionary<string, string> customField = default(Dictionary<string, string>), string deleteProtection = default(string), string description = default(string), bool json = false, string key = default(string), string ldapCaCert = default(string), string ldapUrl = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string serverType = @"OpenLDAP", string token = default(string), string tokenExpiration = default(string), string uidToken = default(string), string username = default(string))
         {
             // to ensure "bindDn" is required (not null)
             if (bindDn == null)
@@ -84,6 +85,7 @@ namespace akeyless.Model
                 throw new ArgumentNullException("name is a required property for TargetCreateLdap and cannot be null");
             }
             this.Name = name;
+            this.CustomField = customField;
             this.DeleteProtection = deleteProtection;
             this.Description = description;
             this.Json = json;
@@ -114,6 +116,13 @@ namespace akeyless.Model
         /// <value>Bind DN Password</value>
         [DataMember(Name = "bind-dn-password", IsRequired = true, EmitDefaultValue = true)]
         public string BindDnPassword { get; set; }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Protection from accidental deletion of this object [true/false]
@@ -237,6 +246,7 @@ namespace akeyless.Model
             sb.Append("class TargetCreateLdap {\n");
             sb.Append("  BindDn: ").Append(BindDn).Append("\n");
             sb.Append("  BindDnPassword: ").Append(BindDnPassword).Append("\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  DeleteProtection: ").Append(DeleteProtection).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");

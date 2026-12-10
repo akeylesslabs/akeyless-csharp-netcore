@@ -69,7 +69,12 @@ namespace akeyless.Model
         /// <param name="mongodbDefaultAuthDb">MongoDB server default authentication database.</param>
         /// <param name="mongodbUriOptions">MongoDB server URI options.</param>
         /// <param name="name">Target name (required).</param>
+        /// <param name="oracleFailoverTimeout">Connection timeout per host in seconds, 1-60 (default 3). Requires - -oracle-standby-host..</param>
         /// <param name="oracleServiceName">Oracle db service name.</param>
+        /// <param name="oracleStandbyHost">Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby..</param>
+        /// <param name="oracleStandbyPort">oracleStandbyPort (default to &quot;the primary port). Requires --oracle-standby-host.&quot;).</param>
+        /// <param name="oracleStandbyRemove">Remove the standby and return the target to Single Host mode (update only)..</param>
+        /// <param name="oracleStandbyService">oracleStandbyService (default to &quot;--oracle-service-name). Requires --oracle-standby-host.&quot;).</param>
         /// <param name="oracleWalletLoginType">Oracle Wallet login type (password/mtls).</param>
         /// <param name="oracleWalletP12FileData">Oracle wallet p12 file data in base64.</param>
         /// <param name="oracleWalletSsoFileData">Oracle wallet sso file data in base64.</param>
@@ -86,7 +91,7 @@ namespace akeyless.Model
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="userName">userName.</param>
-        public CreateDBTarget(string azureClientId = default(string), string azureClientSecret = default(string), string azureTenantId = default(string), string clientCertificate = default(string), string clientKeyPassphrase = default(string), string clientPrivateKey = default(string), string cloudServiceProvider = default(string), bool clusterMode = default(bool), string comment = default(string), string connectionType = @"credentials", string dbName = default(string), string dbServerCertificates = default(string), string dbServerName = default(string), string dbType = default(string), string description = default(string), bool enableMtls = default(bool), string host = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), bool mongodbAtlas = default(bool), string mongodbAtlasApiPrivateKey = default(string), string mongodbAtlasApiPublicKey = default(string), string mongodbAtlasProjectId = default(string), string mongodbDefaultAuthDb = default(string), string mongodbUriOptions = default(string), string name = default(string), string oracleServiceName = default(string), string oracleWalletLoginType = default(string), string oracleWalletP12FileData = default(string), string oracleWalletSsoFileData = default(string), string parentTargetName = default(string), string port = default(string), string pwd = default(string), string rotateOnUnlock = default(string), string skipServerNameValidation = default(string), string snowflakeAccount = default(string), string snowflakeApiPrivateKey = default(string), string snowflakeApiPrivateKeyPassword = default(string), bool ssl = false, string sslCertificate = default(string), string token = default(string), string uidToken = default(string), string userName = default(string))
+        public CreateDBTarget(string azureClientId = default(string), string azureClientSecret = default(string), string azureTenantId = default(string), string clientCertificate = default(string), string clientKeyPassphrase = default(string), string clientPrivateKey = default(string), string cloudServiceProvider = default(string), bool clusterMode = default(bool), string comment = default(string), string connectionType = @"credentials", string dbName = default(string), string dbServerCertificates = default(string), string dbServerName = default(string), string dbType = default(string), string description = default(string), bool enableMtls = default(bool), string host = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), bool mongodbAtlas = default(bool), string mongodbAtlasApiPrivateKey = default(string), string mongodbAtlasApiPublicKey = default(string), string mongodbAtlasProjectId = default(string), string mongodbDefaultAuthDb = default(string), string mongodbUriOptions = default(string), string name = default(string), long oracleFailoverTimeout = default(long), string oracleServiceName = default(string), string oracleStandbyHost = default(string), string oracleStandbyPort = @"the primary port). Requires --oracle-standby-host.", bool oracleStandbyRemove = default(bool), string oracleStandbyService = @"--oracle-service-name). Requires --oracle-standby-host.", string oracleWalletLoginType = default(string), string oracleWalletP12FileData = default(string), string oracleWalletSsoFileData = default(string), string parentTargetName = default(string), string port = default(string), string pwd = default(string), string rotateOnUnlock = default(string), string skipServerNameValidation = default(string), string snowflakeAccount = default(string), string snowflakeApiPrivateKey = default(string), string snowflakeApiPrivateKeyPassword = default(string), bool ssl = false, string sslCertificate = default(string), string token = default(string), string uidToken = default(string), string userName = default(string))
         {
             // to ensure "connectionType" is required (not null)
             if (connectionType == null)
@@ -132,7 +137,14 @@ namespace akeyless.Model
             this.MongodbAtlasProjectId = mongodbAtlasProjectId;
             this.MongodbDefaultAuthDb = mongodbDefaultAuthDb;
             this.MongodbUriOptions = mongodbUriOptions;
+            this.OracleFailoverTimeout = oracleFailoverTimeout;
             this.OracleServiceName = oracleServiceName;
+            this.OracleStandbyHost = oracleStandbyHost;
+            // use default value if no "oracleStandbyPort" provided
+            this.OracleStandbyPort = oracleStandbyPort ?? @"the primary port). Requires --oracle-standby-host.";
+            this.OracleStandbyRemove = oracleStandbyRemove;
+            // use default value if no "oracleStandbyService" provided
+            this.OracleStandbyService = oracleStandbyService ?? @"--oracle-service-name). Requires --oracle-standby-host.";
             this.OracleWalletLoginType = oracleWalletLoginType;
             this.OracleWalletP12FileData = oracleWalletP12FileData;
             this.OracleWalletSsoFileData = oracleWalletSsoFileData;
@@ -351,11 +363,44 @@ namespace akeyless.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Connection timeout per host in seconds, 1-60 (default 3). Requires - -oracle-standby-host.
+        /// </summary>
+        /// <value>Connection timeout per host in seconds, 1-60 (default 3). Requires - -oracle-standby-host.</value>
+        [DataMember(Name = "oracle-failover-timeout", EmitDefaultValue = false)]
+        public long OracleFailoverTimeout { get; set; }
+
+        /// <summary>
         /// Oracle db service name
         /// </summary>
         /// <value>Oracle db service name</value>
         [DataMember(Name = "oracle-service-name", EmitDefaultValue = false)]
         public string OracleServiceName { get; set; }
+
+        /// <summary>
+        /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+        /// </summary>
+        /// <value>Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.</value>
+        [DataMember(Name = "oracle-standby-host", EmitDefaultValue = false)]
+        public string OracleStandbyHost { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OracleStandbyPort
+        /// </summary>
+        [DataMember(Name = "oracle-standby-port", EmitDefaultValue = false)]
+        public string OracleStandbyPort { get; set; }
+
+        /// <summary>
+        /// Remove the standby and return the target to Single Host mode (update only).
+        /// </summary>
+        /// <value>Remove the standby and return the target to Single Host mode (update only).</value>
+        [DataMember(Name = "oracle-standby-remove", EmitDefaultValue = true)]
+        public bool OracleStandbyRemove { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OracleStandbyService
+        /// </summary>
+        [DataMember(Name = "oracle-standby-service", EmitDefaultValue = false)]
+        public string OracleStandbyService { get; set; }
 
         /// <summary>
         /// Oracle Wallet login type (password/mtls)
@@ -502,7 +547,12 @@ namespace akeyless.Model
             sb.Append("  MongodbDefaultAuthDb: ").Append(MongodbDefaultAuthDb).Append("\n");
             sb.Append("  MongodbUriOptions: ").Append(MongodbUriOptions).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  OracleFailoverTimeout: ").Append(OracleFailoverTimeout).Append("\n");
             sb.Append("  OracleServiceName: ").Append(OracleServiceName).Append("\n");
+            sb.Append("  OracleStandbyHost: ").Append(OracleStandbyHost).Append("\n");
+            sb.Append("  OracleStandbyPort: ").Append(OracleStandbyPort).Append("\n");
+            sb.Append("  OracleStandbyRemove: ").Append(OracleStandbyRemove).Append("\n");
+            sb.Append("  OracleStandbyService: ").Append(OracleStandbyService).Append("\n");
             sb.Append("  OracleWalletLoginType: ").Append(OracleWalletLoginType).Append("\n");
             sb.Append("  OracleWalletP12FileData: ").Append(OracleWalletP12FileData).Append("\n");
             sb.Append("  OracleWalletSsoFileData: ").Append(OracleWalletSsoFileData).Append("\n");

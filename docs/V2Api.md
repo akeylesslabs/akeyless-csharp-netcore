@@ -9,6 +9,9 @@ All URIs are relative to *https://api.akeyless.io*
 | [**AccountCustomFieldGet**](V2Api.md#accountcustomfieldget) | **POST** /account-custom-field-get | Get an account custom field by ID. |
 | [**AccountCustomFieldList**](V2Api.md#accountcustomfieldlist) | **POST** /account-custom-field-list | List all account custom fields. |
 | [**AccountCustomFieldUpdate**](V2Api.md#accountcustomfieldupdate) | **POST** /account-custom-field-update | Update a custom field. |
+| [**AiConnectorAdd**](V2Api.md#aiconnectoradd) | **POST** /ai-connector-add |  |
+| [**AiConnectorList**](V2Api.md#aiconnectorlist) | **POST** /ai-connector-list |  |
+| [**AiConnectorRemove**](V2Api.md#aiconnectorremove) | **POST** /ai-connector-remove |  |
 | [**AliasDetails**](V2Api.md#aliasdetails) | **POST** /alias-details |  |
 | [**AssocRoleAuthMethod**](V2Api.md#assocroleauthmethod) | **POST** /assoc-role-am |  |
 | [**AssocTargetItem**](V2Api.md#assoctargetitem) | **POST** /assoc-target-item |  |
@@ -520,6 +523,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**TargetCreateF5BigIp**](V2Api.md#targetcreatef5bigip) | **POST** /target-create-f5-big-ip |  |
 | [**TargetCreateGcp**](V2Api.md#targetcreategcp) | **POST** /target-create-gcp |  |
 | [**TargetCreateGemini**](V2Api.md#targetcreategemini) | **POST** /target-create-gemini |  |
+| [**TargetCreateGenericACME**](V2Api.md#targetcreategenericacme) | **POST** /target-create-acme |  |
 | [**TargetCreateGithub**](V2Api.md#targetcreategithub) | **POST** /target-create-github |  |
 | [**TargetCreateGitlab**](V2Api.md#targetcreategitlab) | **POST** /target-create-gitlab |  |
 | [**TargetCreateGke**](V2Api.md#targetcreategke) | **POST** /target-create-gke |  |
@@ -567,6 +571,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**TargetUpdateF5BigIp**](V2Api.md#targetupdatef5bigip) | **POST** /target-update-f5-big-ip |  |
 | [**TargetUpdateGcp**](V2Api.md#targetupdategcp) | **POST** /target-update-gcp |  |
 | [**TargetUpdateGemini**](V2Api.md#targetupdategemini) | **POST** /target-update-gemini |  |
+| [**TargetUpdateGenericACME**](V2Api.md#targetupdategenericacme) | **POST** /target-update-acme |  |
 | [**TargetUpdateGithub**](V2Api.md#targetupdategithub) | **POST** /target-update-github |  |
 | [**TargetUpdateGitlab**](V2Api.md#targetupdategitlab) | **POST** /target-update-gitlab |  |
 | [**TargetUpdateGke**](V2Api.md#targetupdategke) | **POST** /target-update-gke |  |
@@ -1129,6 +1134,270 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | accountCustomFieldUpdateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="aiconnectoradd"></a>
+# **AiConnectorAdd**
+> AIConnectorOutput AiConnectorAdd (AiConnectorAdd aiConnectorAdd)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using akeyless.Api;
+using akeyless.Client;
+using akeyless.Model;
+
+namespace Example
+{
+    public class AiConnectorAddExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.akeyless.io";
+            var apiInstance = new V2Api(config);
+            var aiConnectorAdd = new AiConnectorAdd(); // AiConnectorAdd | 
+
+            try
+            {
+                AIConnectorOutput result = apiInstance.AiConnectorAdd(aiConnectorAdd);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling V2Api.AiConnectorAdd: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AiConnectorAddWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<AIConnectorOutput> response = apiInstance.AiConnectorAddWithHttpInfo(aiConnectorAdd);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling V2Api.AiConnectorAddWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **aiConnectorAdd** | [**AiConnectorAdd**](AiConnectorAdd.md) |  |  |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="aiconnectorlist"></a>
+# **AiConnectorList**
+> ListItemsInPathOutput AiConnectorList (AiConnectorList aiConnectorList)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using akeyless.Api;
+using akeyless.Client;
+using akeyless.Model;
+
+namespace Example
+{
+    public class AiConnectorListExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.akeyless.io";
+            var apiInstance = new V2Api(config);
+            var aiConnectorList = new AiConnectorList(); // AiConnectorList | 
+
+            try
+            {
+                ListItemsInPathOutput result = apiInstance.AiConnectorList(aiConnectorList);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling V2Api.AiConnectorList: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AiConnectorListWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<ListItemsInPathOutput> response = apiInstance.AiConnectorListWithHttpInfo(aiConnectorList);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling V2Api.AiConnectorListWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **aiConnectorList** | [**AiConnectorList**](AiConnectorList.md) |  |  |
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="aiconnectorremove"></a>
+# **AiConnectorRemove**
+> AIConnectorOutput AiConnectorRemove (AiConnectorRemove aiConnectorRemove)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using akeyless.Api;
+using akeyless.Client;
+using akeyless.Model;
+
+namespace Example
+{
+    public class AiConnectorRemoveExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.akeyless.io";
+            var apiInstance = new V2Api(config);
+            var aiConnectorRemove = new AiConnectorRemove(); // AiConnectorRemove | 
+
+            try
+            {
+                AIConnectorOutput result = apiInstance.AiConnectorRemove(aiConnectorRemove);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling V2Api.AiConnectorRemove: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AiConnectorRemoveWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<AIConnectorOutput> response = apiInstance.AiConnectorRemoveWithHttpInfo(aiConnectorRemove);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling V2Api.AiConnectorRemoveWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **aiConnectorRemove** | [**AiConnectorRemove**](AiConnectorRemove.md) |  |  |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -46073,6 +46342,94 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="targetcreategenericacme"></a>
+# **TargetCreateGenericACME**
+> TargetCreateOutput TargetCreateGenericACME (TargetCreateGenericACME targetCreateGenericACME)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using akeyless.Api;
+using akeyless.Client;
+using akeyless.Model;
+
+namespace Example
+{
+    public class TargetCreateGenericACMEExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.akeyless.io";
+            var apiInstance = new V2Api(config);
+            var targetCreateGenericACME = new TargetCreateGenericACME(); // TargetCreateGenericACME | 
+
+            try
+            {
+                TargetCreateOutput result = apiInstance.TargetCreateGenericACME(targetCreateGenericACME);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling V2Api.TargetCreateGenericACME: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the TargetCreateGenericACMEWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<TargetCreateOutput> response = apiInstance.TargetCreateGenericACMEWithHttpInfo(targetCreateGenericACME);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling V2Api.TargetCreateGenericACMEWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **targetCreateGenericACME** | [**TargetCreateGenericACME**](TargetCreateGenericACME.md) |  |  |
+
+### Return type
+
+[**TargetCreateOutput**](TargetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | targetCreateGenericACMEResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="targetcreategithub"></a>
 # **TargetCreateGithub**
 > TargetCreateOutput TargetCreateGithub (TargetCreateGithub targetCreateGithub)
@@ -50205,6 +50562,94 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | targetUpdateGeminiResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="targetupdategenericacme"></a>
+# **TargetUpdateGenericACME**
+> TargetUpdateOutput TargetUpdateGenericACME (TargetUpdateGenericACME targetUpdateGenericACME)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using akeyless.Api;
+using akeyless.Client;
+using akeyless.Model;
+
+namespace Example
+{
+    public class TargetUpdateGenericACMEExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.akeyless.io";
+            var apiInstance = new V2Api(config);
+            var targetUpdateGenericACME = new TargetUpdateGenericACME(); // TargetUpdateGenericACME | 
+
+            try
+            {
+                TargetUpdateOutput result = apiInstance.TargetUpdateGenericACME(targetUpdateGenericACME);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling V2Api.TargetUpdateGenericACME: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the TargetUpdateGenericACMEWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<TargetUpdateOutput> response = apiInstance.TargetUpdateGenericACMEWithHttpInfo(targetUpdateGenericACME);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling V2Api.TargetUpdateGenericACMEWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **targetUpdateGenericACME** | [**TargetUpdateGenericACME**](TargetUpdateGenericACME.md) |  |  |
+
+### Return type
+
+[**TargetUpdateOutput**](TargetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | targetUpdateGenericACMEResponse wraps response body. |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

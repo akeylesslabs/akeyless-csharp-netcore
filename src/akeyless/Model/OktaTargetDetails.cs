@@ -35,13 +35,21 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OktaTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="oktaApiToken">oktaApiToken.</param>
         /// <param name="oktaUrl">oktaUrl.</param>
-        public OktaTargetDetails(string oktaApiToken = default(string), string oktaUrl = default(string))
+        public OktaTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string oktaApiToken = default(string), string oktaUrl = default(string))
         {
+            this.CustomFields = customFields;
             this.OktaApiToken = oktaApiToken;
             this.OktaUrl = oktaUrl;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets OktaApiToken
@@ -63,6 +71,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OktaTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  OktaApiToken: ").Append(OktaApiToken).Append("\n");
             sb.Append("  OktaUrl: ").Append(OktaUrl).Append("\n");
             sb.Append("}\n");

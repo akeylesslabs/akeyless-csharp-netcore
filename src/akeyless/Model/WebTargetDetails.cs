@@ -35,11 +35,19 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WebTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="url">url.</param>
-        public WebTargetDetails(string url = default(string))
+        public WebTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string url = default(string))
         {
+            this.CustomFields = customFields;
             this.Url = url;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets Url
@@ -55,6 +63,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class WebTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

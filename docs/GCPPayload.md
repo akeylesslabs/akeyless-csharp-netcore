@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GcpCredentialsJson** | **string** |  | [optional] 
+**GcpTargetId** | **long** |  | [optional] 
 **ProjectId** | **string** |  | [optional] 
 **UseGwCloudIdentity** | **bool** |  | [optional] 
 

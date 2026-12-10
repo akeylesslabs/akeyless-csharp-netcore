@@ -42,6 +42,7 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="anthropicUrl">Base URL of the Anthropic API (default to &quot;https://api.anthropic.com&quot;).</param>
         /// <param name="apiKey">API key for Anthropic.</param>
+        /// <param name="complianceKey">Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -56,11 +57,11 @@ namespace akeyless.Model
         /// <param name="useGwCloudIdentity">Use the Gateway&#39;s cloud identity (Anthropic Workload Identity Federation) instead of an API key.</param>
         /// <param name="wifAzureAudience">Identifier URI (api://&lt;app-id&gt;) of the Entra app registration for the Claude API audience, required with the azure source.</param>
         /// <param name="wifFederationRuleId">Federation rule ID (fdrl_...), required with use-gw-cloud-identity.</param>
-        /// <param name="wifIdentityTokenSource">Where the Gateway reads its identity token: file (default), gcp, aws or azure.</param>
+        /// <param name="wifIdentityTokenSource">Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure.</param>
         /// <param name="wifOrganizationId">Anthropic organization ID (UUID), required with use-gw-cloud-identity.</param>
         /// <param name="wifServiceAccountId">Claude service account ID (svac_...), required with use-gw-cloud-identity.</param>
         /// <param name="wifWorkspaceId">Workspace ID (wrkspc_...), needed only when the federation rule covers more than one workspace.</param>
-        public TargetCreateAnthropic(string anthropicUrl = @"https://api.anthropic.com", string apiKey = default(string), string deleteProtection = default(string), string description = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), bool useGwCloudIdentity = default(bool), string wifAzureAudience = default(string), string wifFederationRuleId = default(string), string wifIdentityTokenSource = default(string), string wifOrganizationId = default(string), string wifServiceAccountId = default(string), string wifWorkspaceId = default(string))
+        public TargetCreateAnthropic(string anthropicUrl = @"https://api.anthropic.com", string apiKey = default(string), string complianceKey = default(string), string deleteProtection = default(string), string description = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), bool useGwCloudIdentity = default(bool), string wifAzureAudience = default(string), string wifFederationRuleId = default(string), string wifIdentityTokenSource = default(string), string wifOrganizationId = default(string), string wifServiceAccountId = default(string), string wifWorkspaceId = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -71,6 +72,7 @@ namespace akeyless.Model
             // use default value if no "anthropicUrl" provided
             this.AnthropicUrl = anthropicUrl ?? @"https://api.anthropic.com";
             this.ApiKey = apiKey;
+            this.ComplianceKey = complianceKey;
             this.DeleteProtection = deleteProtection;
             this.Description = description;
             this.Json = json;
@@ -103,6 +105,13 @@ namespace akeyless.Model
         /// <value>API key for Anthropic</value>
         [DataMember(Name = "api-key", EmitDefaultValue = false)]
         public string ApiKey { get; set; }
+
+        /// <summary>
+        /// Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+        /// </summary>
+        /// <value>Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity</value>
+        [DataMember(Name = "compliance-key", EmitDefaultValue = false)]
+        public string ComplianceKey { get; set; }
 
         /// <summary>
         /// Protection from accidental deletion of this object [true/false]
@@ -203,9 +212,9 @@ namespace akeyless.Model
         public string WifFederationRuleId { get; set; }
 
         /// <summary>
-        /// Where the Gateway reads its identity token: file (default), gcp, aws or azure
+        /// Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
         /// </summary>
-        /// <value>Where the Gateway reads its identity token: file (default), gcp, aws or azure</value>
+        /// <value>Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure</value>
         [DataMember(Name = "wif-identity-token-source", EmitDefaultValue = false)]
         public string WifIdentityTokenSource { get; set; }
 
@@ -240,6 +249,7 @@ namespace akeyless.Model
             sb.Append("class TargetCreateAnthropic {\n");
             sb.Append("  AnthropicUrl: ").Append(AnthropicUrl).Append("\n");
             sb.Append("  ApiKey: ").Append(ApiKey).Append("\n");
+            sb.Append("  ComplianceKey: ").Append(ComplianceKey).Append("\n");
             sb.Append("  DeleteProtection: ").Append(DeleteProtection).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");

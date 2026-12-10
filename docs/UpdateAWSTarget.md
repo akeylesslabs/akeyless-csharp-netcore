@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **AccessKey** | **string** | AWS secret access key | 
 **AccessKeyId** | **string** | AWS access key ID | 
 **Comment** | **string** | Deprecated - use description | [optional] 
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **Description** | **string** | Description of the object | [optional] 
 **GenerateExternalId** | **bool** | A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional] 
 **Json** | **bool** | Set output format to JSON | [optional] [default to false]

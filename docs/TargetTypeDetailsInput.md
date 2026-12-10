@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **F5BigIpTargetDetails** | [**F5BigIpTargetDetails**](F5BigIpTargetDetails.md) |  | [optional] 
 **GcpTargetDetails** | [**GcpTargetDetails**](GcpTargetDetails.md) |  | [optional] 
 **GeminiTargetDetails** | [**GeminiTargetDetails**](GeminiTargetDetails.md) |  | [optional] 
+**GenericAcmeTargetDetails** | [**GenericACMETargetDetails**](GenericACMETargetDetails.md) |  | [optional] 
 **GithubTargetDetails** | [**GithubTargetDetails**](GithubTargetDetails.md) |  | [optional] 
 **GitlabTargetDetails** | [**GitlabTargetDetails**](GitlabTargetDetails.md) |  | [optional] 
 **GkeTargetDetails** | [**GKETargetDetails**](GKETargetDetails.md) |  | [optional] 

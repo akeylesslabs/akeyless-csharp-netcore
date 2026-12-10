@@ -42,6 +42,7 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="certificate">SSL CA certificate in base64 encoding generated from a trusted Certificate Authority (CA).</param>
         /// <param name="connectionType">Type of connection to Windows Server [credentials/parent-target] (default to &quot;credentials&quot;).</param>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="domain">User domain name.</param>
@@ -60,7 +61,7 @@ namespace akeyless.Model
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="useTls">Enable/Disable TLS for WinRM over HTTPS [true/false] (default to &quot;true&quot;).</param>
         /// <param name="username">Privileged username (required) (default to &quot;dummy_value&quot;).</param>
-        public TargetCreateWindows(string certificate = default(string), string connectionType = @"credentials", string deleteProtection = default(string), string description = default(string), string domain = default(string), string hostname = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string parentTargetName = default(string), string password = @"dummy_value", string port = @"5986", string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string useTls = @"true", string username = @"dummy_value")
+        public TargetCreateWindows(string certificate = default(string), string connectionType = @"credentials", Dictionary<string, string> customField = default(Dictionary<string, string>), string deleteProtection = default(string), string description = default(string), string domain = default(string), string hostname = default(string), bool json = false, string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string parentTargetName = default(string), string password = @"dummy_value", string port = @"5986", string rotateOnUnlock = default(string), string token = default(string), string uidToken = default(string), string useTls = @"true", string username = @"dummy_value")
         {
             // to ensure "hostname" is required (not null)
             if (hostname == null)
@@ -89,6 +90,7 @@ namespace akeyless.Model
             this.Certificate = certificate;
             // use default value if no "connectionType" provided
             this.ConnectionType = connectionType ?? @"credentials";
+            this.CustomField = customField;
             this.DeleteProtection = deleteProtection;
             this.Description = description;
             this.Domain = domain;
@@ -120,6 +122,13 @@ namespace akeyless.Model
         /// <value>Type of connection to Windows Server [credentials/parent-target]</value>
         [DataMember(Name = "connection-type", EmitDefaultValue = false)]
         public string ConnectionType { get; set; }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Protection from accidental deletion of this object [true/false]
@@ -257,6 +266,7 @@ namespace akeyless.Model
             sb.Append("class TargetCreateWindows {\n");
             sb.Append("  Certificate: ").Append(Certificate).Append("\n");
             sb.Append("  ConnectionType: ").Append(ConnectionType).Append("\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  DeleteProtection: ").Append(DeleteProtection).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Domain: ").Append(Domain).Append("\n");

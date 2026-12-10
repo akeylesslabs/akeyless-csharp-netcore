@@ -41,7 +41,7 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="UpdateSecretVal" /> class.
         /// </summary>
         /// <param name="accessibility">for personal password manager (default to &quot;regular&quot;).</param>
-        /// <param name="customField">For Password Management use, additional fields.</param>
+        /// <param name="customField">Additional fields, for type &#39;password&#39; or for a json/key-value format secret.</param>
         /// <param name="format">Secret format [text/json/key-value] (relevant only for type &#39;generic&#39;) (default to &quot;text&quot;).</param>
         /// <param name="injectUrl">For Password Management use, reflect the website context.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -96,9 +96,9 @@ namespace akeyless.Model
         public string Accessibility { get; set; }
 
         /// <summary>
-        /// For Password Management use, additional fields
+        /// Additional fields, for type &#39;password&#39; or for a json/key-value format secret
         /// </summary>
-        /// <value>For Password Management use, additional fields</value>
+        /// <value>Additional fields, for type &#39;password&#39; or for a json/key-value format secret</value>
         [DataMember(Name = "custom-field", EmitDefaultValue = false)]
         public Dictionary<string, string> CustomField { get; set; }
 

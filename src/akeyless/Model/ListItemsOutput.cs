@@ -37,12 +37,18 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="hasNext">hasNext.</param>
         /// <param name="items">items.</param>
+        /// <param name="keyDetailsIncluded">KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false..</param>
+        /// <param name="keyDetailsPartial">KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them..</param>
         /// <param name="nextPage">nextPage.</param>
-        public ListItemsOutput(bool hasNext = default(bool), List<Item> items = default(List<Item>), string nextPage = default(string))
+        /// <param name="protectionKeyNamesPartial">ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name..</param>
+        public ListItemsOutput(bool hasNext = default(bool), List<Item> items = default(List<Item>), bool keyDetailsIncluded = default(bool), bool keyDetailsPartial = default(bool), string nextPage = default(string), bool protectionKeyNamesPartial = default(bool))
         {
             this.HasNext = hasNext;
             this.Items = items;
+            this.KeyDetailsIncluded = keyDetailsIncluded;
+            this.KeyDetailsPartial = keyDetailsPartial;
             this.NextPage = nextPage;
+            this.ProtectionKeyNamesPartial = protectionKeyNamesPartial;
         }
 
         /// <summary>
@@ -58,10 +64,31 @@ namespace akeyless.Model
         public List<Item> Items { get; set; }
 
         /// <summary>
+        /// KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.
+        /// </summary>
+        /// <value>KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.</value>
+        [DataMember(Name = "key_details_included", EmitDefaultValue = true)]
+        public bool KeyDetailsIncluded { get; set; }
+
+        /// <summary>
+        /// KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.
+        /// </summary>
+        /// <value>KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.</value>
+        [DataMember(Name = "key_details_partial", EmitDefaultValue = true)]
+        public bool KeyDetailsPartial { get; set; }
+
+        /// <summary>
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", EmitDefaultValue = false)]
         public string NextPage { get; set; }
+
+        /// <summary>
+        /// ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.
+        /// </summary>
+        /// <value>ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.</value>
+        [DataMember(Name = "protection_key_names_partial", EmitDefaultValue = true)]
+        public bool ProtectionKeyNamesPartial { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -73,7 +100,10 @@ namespace akeyless.Model
             sb.Append("class ListItemsOutput {\n");
             sb.Append("  HasNext: ").Append(HasNext).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
+            sb.Append("  KeyDetailsIncluded: ").Append(KeyDetailsIncluded).Append("\n");
+            sb.Append("  KeyDetailsPartial: ").Append(KeyDetailsPartial).Append("\n");
             sb.Append("  NextPage: ").Append(NextPage).Append("\n");
+            sb.Append("  ProtectionKeyNamesPartial: ").Append(ProtectionKeyNamesPartial).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

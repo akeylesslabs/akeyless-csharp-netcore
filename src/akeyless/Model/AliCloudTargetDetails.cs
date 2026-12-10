@@ -37,14 +37,16 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="accessKey">accessKey.</param>
         /// <param name="accessKeyId">accessKeyId.</param>
+        /// <param name="customFields">customFields.</param>
         /// <param name="gwCloudIdentityExternalIdOpt">gwCloudIdentityExternalIdOpt.</param>
         /// <param name="region">region.</param>
         /// <param name="sessionToken">sessionToken.</param>
         /// <param name="useGwCloudIdentity">useGwCloudIdentity.</param>
-        public AliCloudTargetDetails(string accessKey = default(string), string accessKeyId = default(string), AWSGatewayCloudIdentityExternalIdOpt gwCloudIdentityExternalIdOpt = default(AWSGatewayCloudIdentityExternalIdOpt), string region = default(string), string sessionToken = default(string), bool useGwCloudIdentity = default(bool))
+        public AliCloudTargetDetails(string accessKey = default(string), string accessKeyId = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), AWSGatewayCloudIdentityExternalIdOpt gwCloudIdentityExternalIdOpt = default(AWSGatewayCloudIdentityExternalIdOpt), string region = default(string), string sessionToken = default(string), bool useGwCloudIdentity = default(bool))
         {
             this.AccessKey = accessKey;
             this.AccessKeyId = accessKeyId;
+            this.CustomFields = customFields;
             this.GwCloudIdentityExternalIdOpt = gwCloudIdentityExternalIdOpt;
             this.Region = region;
             this.SessionToken = sessionToken;
@@ -62,6 +64,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "access_key_id", EmitDefaultValue = false)]
         public string AccessKeyId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets GwCloudIdentityExternalIdOpt
@@ -97,6 +105,7 @@ namespace akeyless.Model
             sb.Append("class AliCloudTargetDetails {\n");
             sb.Append("  AccessKey: ").Append(AccessKey).Append("\n");
             sb.Append("  AccessKeyId: ").Append(AccessKeyId).Append("\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  GwCloudIdentityExternalIdOpt: ").Append(GwCloudIdentityExternalIdOpt).Append("\n");
             sb.Append("  Region: ").Append(Region).Append("\n");
             sb.Append("  SessionToken: ").Append(SessionToken).Append("\n");

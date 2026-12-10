@@ -44,10 +44,11 @@ namespace akeyless.Model
         /// <param name="azureTenantId">azureTenantId.</param>
         /// <param name="azureUsername">azureUsername.</param>
         /// <param name="connectionType">connectionType.</param>
+        /// <param name="customFields">customFields.</param>
         /// <param name="expirationDate">expirationDate.</param>
         /// <param name="graceRotatedSecretKey">graceRotatedSecretKey.</param>
         /// <param name="useGwCloudIdentity">useGwCloudIdentity.</param>
-        public AzureTargetDetails(string azureClientId = default(string), string azureClientSecret = default(string), string azureCloud = default(string), string azureResourceGroupName = default(string), string azureResourceName = default(string), string azureSubscriptionId = default(string), string azureTenantId = default(string), string azureUsername = default(string), string connectionType = default(string), DateTime expirationDate = default(DateTime), string graceRotatedSecretKey = default(string), bool useGwCloudIdentity = default(bool))
+        public AzureTargetDetails(string azureClientId = default(string), string azureClientSecret = default(string), string azureCloud = default(string), string azureResourceGroupName = default(string), string azureResourceName = default(string), string azureSubscriptionId = default(string), string azureTenantId = default(string), string azureUsername = default(string), string connectionType = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), DateTime expirationDate = default(DateTime), string graceRotatedSecretKey = default(string), bool useGwCloudIdentity = default(bool))
         {
             this.AzureClientId = azureClientId;
             this.AzureClientSecret = azureClientSecret;
@@ -58,6 +59,7 @@ namespace akeyless.Model
             this.AzureTenantId = azureTenantId;
             this.AzureUsername = azureUsername;
             this.ConnectionType = connectionType;
+            this.CustomFields = customFields;
             this.ExpirationDate = expirationDate;
             this.GraceRotatedSecretKey = graceRotatedSecretKey;
             this.UseGwCloudIdentity = useGwCloudIdentity;
@@ -118,6 +120,12 @@ namespace akeyless.Model
         public string ConnectionType { get; set; }
 
         /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
+
+        /// <summary>
         /// Gets or Sets ExpirationDate
         /// </summary>
         [DataMember(Name = "expiration_date", EmitDefaultValue = false)]
@@ -152,6 +160,7 @@ namespace akeyless.Model
             sb.Append("  AzureTenantId: ").Append(AzureTenantId).Append("\n");
             sb.Append("  AzureUsername: ").Append(AzureUsername).Append("\n");
             sb.Append("  ConnectionType: ").Append(ConnectionType).Append("\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  ExpirationDate: ").Append(ExpirationDate).Append("\n");
             sb.Append("  GraceRotatedSecretKey: ").Append(GraceRotatedSecretKey).Append("\n");
             sb.Append("  UseGwCloudIdentity: ").Append(UseGwCloudIdentity).Append("\n");

@@ -6,6 +6,7 @@ createDockerhubTarget is a command that creates a new target. [Deprecated: Use t
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | **string** | Deprecated - use description | [optional] 
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **Description** | **string** | Description of the object | [optional] 
 **DockerhubPassword** | **string** | Password for docker repository | [optional] 
 **DockerhubUsername** | **string** | Username for docker repository | [optional] 

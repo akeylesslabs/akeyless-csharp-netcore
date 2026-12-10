@@ -35,17 +35,25 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AzurePayload" /> class.
         /// </summary>
+        /// <param name="azureTargetId">azureTargetId.</param>
         /// <param name="varClient">varClient.</param>
         /// <param name="name">name.</param>
         /// <param name="secret">secret.</param>
         /// <param name="tenant">tenant.</param>
-        public AzurePayload(string varClient = default(string), string name = default(string), string secret = default(string), string tenant = default(string))
+        public AzurePayload(long azureTargetId = default(long), string varClient = default(string), string name = default(string), string secret = default(string), string tenant = default(string))
         {
+            this.AzureTargetId = azureTargetId;
             this.VarClient = varClient;
             this.Name = name;
             this.Secret = secret;
             this.Tenant = tenant;
         }
+
+        /// <summary>
+        /// Gets or Sets AzureTargetId
+        /// </summary>
+        [DataMember(Name = "azure_target_id", EmitDefaultValue = false)]
+        public long AzureTargetId { get; set; }
 
         /// <summary>
         /// Gets or Sets VarClient
@@ -79,6 +87,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AzurePayload {\n");
+            sb.Append("  AzureTargetId: ").Append(AzureTargetId).Append("\n");
             sb.Append("  VarClient: ").Append(VarClient).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Secret: ").Append(Secret).Append("\n");

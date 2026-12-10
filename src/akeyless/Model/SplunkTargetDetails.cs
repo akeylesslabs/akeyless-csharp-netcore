@@ -37,6 +37,7 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="audience">Token audience.</param>
         /// <param name="authMode">Authentication mode: \&quot;username\&quot; or \&quot;token\&quot;.</param>
+        /// <param name="customFields">customFields.</param>
         /// <param name="password">password.</param>
         /// <param name="splunkPayload">splunkPayload.</param>
         /// <param name="splunkUrl">Splunk server URL.</param>
@@ -44,10 +45,11 @@ namespace akeyless.Model
         /// <param name="tokenOwner">Token owner (the Splunk user who owns the token, required for token rotation).</param>
         /// <param name="useTls">Use TLS certificate verification when connecting to the Splunk management API..</param>
         /// <param name="username">Username &amp; Password are used when AuthMode &#x3D;&#x3D; \&quot;username\&quot;.</param>
-        public SplunkTargetDetails(string audience = default(string), string authMode = default(string), string password = default(string), SplunkPayload splunkPayload = default(SplunkPayload), string splunkUrl = default(string), string token = default(string), string tokenOwner = default(string), bool useTls = default(bool), string username = default(string))
+        public SplunkTargetDetails(string audience = default(string), string authMode = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), string password = default(string), SplunkPayload splunkPayload = default(SplunkPayload), string splunkUrl = default(string), string token = default(string), string tokenOwner = default(string), bool useTls = default(bool), string username = default(string))
         {
             this.Audience = audience;
             this.AuthMode = authMode;
+            this.CustomFields = customFields;
             this.Password = password;
             this.SplunkPayload = splunkPayload;
             this.SplunkUrl = splunkUrl;
@@ -70,6 +72,12 @@ namespace akeyless.Model
         /// <value>Authentication mode: \&quot;username\&quot; or \&quot;token\&quot;</value>
         [DataMember(Name = "auth_mode", EmitDefaultValue = false)]
         public string AuthMode { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets Password
@@ -128,6 +136,7 @@ namespace akeyless.Model
             sb.Append("class SplunkTargetDetails {\n");
             sb.Append("  Audience: ").Append(Audience).Append("\n");
             sb.Append("  AuthMode: ").Append(AuthMode).Append("\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  Password: ").Append(Password).Append("\n");
             sb.Append("  SplunkPayload: ").Append(SplunkPayload).Append("\n");
             sb.Append("  SplunkUrl: ").Append(SplunkUrl).Append("\n");

@@ -35,17 +35,25 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AgenticRules" /> class.
         /// </summary>
+        /// <param name="allowedHosts">allowedHosts.</param>
         /// <param name="enabled">Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off..</param>
         /// <param name="inputRules">inputRules.</param>
         /// <param name="outputRules">outputRules.</param>
         /// <param name="quorumEnabled">QuorumEnabled asks for this item&#39;s policy decisions to be evaluated by every model configured on the gateway rather than the Default alone.  Also a pointer, but with the opposite nil meaning to Enabled above: nil is OFF. Enabled defaults on because it governs rules that were already being enforced before the field existed, whereas quorum is new behavior that multiplies latency and denies fail-closed - an item that never asked for it must not acquire it by upgrade..</param>
-        public AgenticRules(bool enabled = default(bool), List<AgenticRule> inputRules = default(List<AgenticRule>), List<AgenticRule> outputRules = default(List<AgenticRule>), bool quorumEnabled = default(bool))
+        public AgenticRules(ARAAllowedHosts allowedHosts = default(ARAAllowedHosts), bool enabled = default(bool), List<AgenticRule> inputRules = default(List<AgenticRule>), List<AgenticRule> outputRules = default(List<AgenticRule>), bool quorumEnabled = default(bool))
         {
+            this.AllowedHosts = allowedHosts;
             this.Enabled = enabled;
             this.InputRules = inputRules;
             this.OutputRules = outputRules;
             this.QuorumEnabled = quorumEnabled;
         }
+
+        /// <summary>
+        /// Gets or Sets AllowedHosts
+        /// </summary>
+        [DataMember(Name = "allowed_hosts", EmitDefaultValue = false)]
+        public ARAAllowedHosts AllowedHosts { get; set; }
 
         /// <summary>
         /// Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off.
@@ -81,6 +89,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AgenticRules {\n");
+            sb.Append("  AllowedHosts: ").Append(AllowedHosts).Append("\n");
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
             sb.Append("  InputRules: ").Append(InputRules).Append("\n");
             sb.Append("  OutputRules: ").Append(OutputRules).Append("\n");

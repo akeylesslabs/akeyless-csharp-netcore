@@ -36,11 +36,13 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="GCPPayload" /> class.
         /// </summary>
         /// <param name="gcpCredentialsJson">gcpCredentialsJson.</param>
+        /// <param name="gcpTargetId">gcpTargetId.</param>
         /// <param name="projectId">projectId.</param>
         /// <param name="useGwCloudIdentity">useGwCloudIdentity.</param>
-        public GCPPayload(string gcpCredentialsJson = default(string), string projectId = default(string), bool useGwCloudIdentity = default(bool))
+        public GCPPayload(string gcpCredentialsJson = default(string), long gcpTargetId = default(long), string projectId = default(string), bool useGwCloudIdentity = default(bool))
         {
             this.GcpCredentialsJson = gcpCredentialsJson;
+            this.GcpTargetId = gcpTargetId;
             this.ProjectId = projectId;
             this.UseGwCloudIdentity = useGwCloudIdentity;
         }
@@ -50,6 +52,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "gcp_credentials_json", EmitDefaultValue = false)]
         public string GcpCredentialsJson { get; set; }
+
+        /// <summary>
+        /// Gets or Sets GcpTargetId
+        /// </summary>
+        [DataMember(Name = "gcp_target_id", EmitDefaultValue = false)]
+        public long GcpTargetId { get; set; }
 
         /// <summary>
         /// Gets or Sets ProjectId
@@ -72,6 +80,7 @@ namespace akeyless.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class GCPPayload {\n");
             sb.Append("  GcpCredentialsJson: ").Append(GcpCredentialsJson).Append("\n");
+            sb.Append("  GcpTargetId: ").Append(GcpTargetId).Append("\n");
             sb.Append("  ProjectId: ").Append(ProjectId).Append("\n");
             sb.Append("  UseGwCloudIdentity: ").Append(UseGwCloudIdentity).Append("\n");
             sb.Append("}\n");

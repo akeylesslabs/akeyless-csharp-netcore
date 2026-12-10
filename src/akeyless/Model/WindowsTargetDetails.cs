@@ -37,16 +37,18 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="certificate">certificate.</param>
         /// <param name="connectionType">connectionType.</param>
+        /// <param name="customFields">customFields.</param>
         /// <param name="domainName">domainName.</param>
         /// <param name="hostname">hostname.</param>
         /// <param name="password">password.</param>
         /// <param name="port">port.</param>
         /// <param name="useTls">useTls.</param>
         /// <param name="username">username.</param>
-        public WindowsTargetDetails(string certificate = default(string), string connectionType = default(string), string domainName = default(string), string hostname = default(string), string password = default(string), string port = default(string), bool useTls = default(bool), string username = default(string))
+        public WindowsTargetDetails(string certificate = default(string), string connectionType = default(string), Dictionary<string, string> customFields = default(Dictionary<string, string>), string domainName = default(string), string hostname = default(string), string password = default(string), string port = default(string), bool useTls = default(bool), string username = default(string))
         {
             this.Certificate = certificate;
             this.ConnectionType = connectionType;
+            this.CustomFields = customFields;
             this.DomainName = domainName;
             this.Hostname = hostname;
             this.Password = password;
@@ -66,6 +68,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "connection_type", EmitDefaultValue = false)]
         public string ConnectionType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets DomainName
@@ -113,6 +121,7 @@ namespace akeyless.Model
             sb.Append("class WindowsTargetDetails {\n");
             sb.Append("  Certificate: ").Append(Certificate).Append("\n");
             sb.Append("  ConnectionType: ").Append(ConnectionType).Append("\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  DomainName: ").Append(DomainName).Append("\n");
             sb.Append("  Hostname: ").Append(Hostname).Append("\n");
             sb.Append("  Password: ").Append(Password).Append("\n");

@@ -37,17 +37,19 @@ namespace akeyless.Model
         /// </summary>
         /// <param name="anthropicUrl">anthropicUrl.</param>
         /// <param name="apiKey">apiKey.</param>
+        /// <param name="complianceKey">ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai &gt; Organization settings &gt; API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes..</param>
         /// <param name="useGwCloudIdentity">UseGatewayCloudIdentity authenticates with Anthropic Workload Identity Federation instead of ApiKey: the Gateway exchanges its own identity token for a short-lived Anthropic access token. ApiKey must be empty. See go/src/targets/llm/anthropic_wif_client.go..</param>
         /// <param name="wifAzureAudience">WIFAzureAudience is the identifier URI (api://&lt;app-id&gt;) of the Entra app registration that represents the Claude API audience. Required with the azure source, empty with every other source..</param>
         /// <param name="wifFederationRuleId">WIFFederationRuleID is the federation rule ID (fdrl_...)..</param>
-        /// <param name="wifIdentityTokenSource">WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID)..</param>
+        /// <param name="wifIdentityTokenSource">WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway&#39;s own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID)..</param>
         /// <param name="wifOrganizationId">WIFOrganizationID is the UUID of the Anthropic organization..</param>
         /// <param name="wifServiceAccountId">WIFServiceAccountID is the Claude service account ID (svac_...)..</param>
         /// <param name="wifWorkspaceId">WIFWorkspaceID is the optional workspace ID (wrkspc_...). Required by Anthropic only when the rule is enabled for more than one workspace..</param>
-        public AnthropicTargetDetails(string anthropicUrl = default(string), string apiKey = default(string), bool useGwCloudIdentity = default(bool), string wifAzureAudience = default(string), string wifFederationRuleId = default(string), string wifIdentityTokenSource = default(string), string wifOrganizationId = default(string), string wifServiceAccountId = default(string), string wifWorkspaceId = default(string))
+        public AnthropicTargetDetails(string anthropicUrl = default(string), string apiKey = default(string), string complianceKey = default(string), bool useGwCloudIdentity = default(bool), string wifAzureAudience = default(string), string wifFederationRuleId = default(string), string wifIdentityTokenSource = default(string), string wifOrganizationId = default(string), string wifServiceAccountId = default(string), string wifWorkspaceId = default(string))
         {
             this.AnthropicUrl = anthropicUrl;
             this.ApiKey = apiKey;
+            this.ComplianceKey = complianceKey;
             this.UseGwCloudIdentity = useGwCloudIdentity;
             this.WifAzureAudience = wifAzureAudience;
             this.WifFederationRuleId = wifFederationRuleId;
@@ -68,6 +70,13 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "api_key", EmitDefaultValue = false)]
         public string ApiKey { get; set; }
+
+        /// <summary>
+        /// ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai &gt; Organization settings &gt; API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.
+        /// </summary>
+        /// <value>ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai &gt; Organization settings &gt; API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.</value>
+        [DataMember(Name = "compliance_key", EmitDefaultValue = false)]
+        public string ComplianceKey { get; set; }
 
         /// <summary>
         /// UseGatewayCloudIdentity authenticates with Anthropic Workload Identity Federation instead of ApiKey: the Gateway exchanges its own identity token for a short-lived Anthropic access token. ApiKey must be empty. See go/src/targets/llm/anthropic_wif_client.go.
@@ -91,9 +100,9 @@ namespace akeyless.Model
         public string WifFederationRuleId { get; set; }
 
         /// <summary>
-        /// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
+        /// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway&#39;s own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
         /// </summary>
-        /// <value>WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).</value>
+        /// <value>WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway&#39;s own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).</value>
         [DataMember(Name = "wif_identity_token_source", EmitDefaultValue = false)]
         public string WifIdentityTokenSource { get; set; }
 
@@ -128,6 +137,7 @@ namespace akeyless.Model
             sb.Append("class AnthropicTargetDetails {\n");
             sb.Append("  AnthropicUrl: ").Append(AnthropicUrl).Append("\n");
             sb.Append("  ApiKey: ").Append(ApiKey).Append("\n");
+            sb.Append("  ComplianceKey: ").Append(ComplianceKey).Append("\n");
             sb.Append("  UseGwCloudIdentity: ").Append(UseGwCloudIdentity).Append("\n");
             sb.Append("  WifAzureAudience: ").Append(WifAzureAudience).Append("\n");
             sb.Append("  WifFederationRuleId: ").Append(WifFederationRuleId).Append("\n");

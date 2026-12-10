@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Accessibility** | **string** | for personal password manager | [optional] [default to "regular"]
-**CustomField** | **Dictionary&lt;string, string&gt;** | For Password Management use, additional fields | [optional] 
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional fields, for type &#39;password&#39; or for a json/key-value format secret | [optional] 
 **Format** | **string** | Secret format [text/json/key-value] (relevant only for type &#39;generic&#39;) | [optional] [default to "text"]
 **InjectUrl** | **List&lt;string&gt;** | For Password Management use, reflect the website context | [optional] 
 **Json** | **bool** | Set output format to JSON | [optional] [default to false]

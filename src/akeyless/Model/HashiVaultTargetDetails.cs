@@ -35,15 +35,23 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="HashiVaultTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="vaultNamespaces">vaultNamespaces.</param>
         /// <param name="vaultToken">vaultToken.</param>
         /// <param name="vaultUrl">vaultUrl.</param>
-        public HashiVaultTargetDetails(string vaultNamespaces = default(string), string vaultToken = default(string), string vaultUrl = default(string))
+        public HashiVaultTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string vaultNamespaces = default(string), string vaultToken = default(string), string vaultUrl = default(string))
         {
+            this.CustomFields = customFields;
             this.VaultNamespaces = vaultNamespaces;
             this.VaultToken = vaultToken;
             this.VaultUrl = vaultUrl;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets VaultNamespaces
@@ -71,6 +79,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class HashiVaultTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  VaultNamespaces: ").Append(VaultNamespaces).Append("\n");
             sb.Append("  VaultToken: ").Append(VaultToken).Append("\n");
             sb.Append("  VaultUrl: ").Append(VaultUrl).Append("\n");

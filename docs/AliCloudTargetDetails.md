@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessKey** | **string** |  | [optional] 
 **AccessKeyId** | **string** |  | [optional] 
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **GwCloudIdentityExternalIdOpt** | [**AWSGatewayCloudIdentityExternalIdOpt**](AWSGatewayCloudIdentityExternalIdOpt.md) |  | [optional] 
 **Region** | **string** |  | [optional] 
 **SessionToken** | **string** |  | [optional] 

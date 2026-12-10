@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **ClientId** | **string** | Azure client/application id | [optional] 
 **ClientSecret** | **string** | Azure client secret | [optional] 
 **ConnectionType** | **string** | Type of connection [credentials/cloud-identity] | [optional] [default to "credentials"]
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **DeleteProtection** | **string** | Protection from accidental deletion of this object [true/false] | [optional] 
 **Description** | **string** | Description of the object | [optional] 
 **Json** | **bool** | Set output format to JSON | [optional] [default to false]

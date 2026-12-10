@@ -36,6 +36,7 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="ItemGeneralInfo" /> class.
         /// </summary>
         /// <param name="agenticRules">agenticRules.</param>
+        /// <param name="aiConnector">aiConnector.</param>
         /// <param name="certIssueDetails">certIssueDetails.</param>
         /// <param name="certificateChainInfo">certificateChainInfo.</param>
         /// <param name="certificateFormat">certificateFormat.</param>
@@ -58,9 +59,10 @@ namespace akeyless.Model
         /// <param name="secureRemoteAccessDetails">secureRemoteAccessDetails.</param>
         /// <param name="staticSecretInfo">staticSecretInfo.</param>
         /// <param name="tokenizerInfo">tokenizerInfo.</param>
-        public ItemGeneralInfo(AgenticRules agenticRules = default(AgenticRules), CertificateIssueInfo certIssueDetails = default(CertificateIssueInfo), CertificateChainInfo certificateChainInfo = default(CertificateChainInfo), string certificateFormat = default(string), CertificateTemplateInfo certificatesTemplateInfo = default(CertificateTemplateInfo), ClassicKeyDetailsInfo classicKeyDetails = default(ClassicKeyDetailsInfo), string clusterGwUrl = default(string), string displayMetadata = default(string), DynamicSecretProducerInfo dynamicSecretProducerDetails = default(DynamicSecretProducerInfo), List<CertificateExpirationEvent> expirationEvents = default(List<CertificateExpirationEvent>), ImporterInfo importerInfo = default(ImporterInfo), IssuerOverviewInfo issuerOverviewInfo = default(IssuerOverviewInfo), bool lockOnRead = default(bool), long lockTtl = default(long), List<NextAutoRotationEvent> nextRotationEvents = default(List<NextAutoRotationEvent>), OidcClientInfo oidcClientInfo = default(OidcClientInfo), PasswordPolicyInfo passwordPolicy = default(PasswordPolicyInfo), bool pendingRotateOnUnlock = default(bool), bool rotateOnUnlock = default(bool), RotatedSecretDetailsInfo rotatedSecretDetails = default(RotatedSecretDetailsInfo), SecureRemoteAccess secureRemoteAccessDetails = default(SecureRemoteAccess), StaticSecretDetailsInfo staticSecretInfo = default(StaticSecretDetailsInfo), TokenizerInfo tokenizerInfo = default(TokenizerInfo))
+        public ItemGeneralInfo(AgenticRules agenticRules = default(AgenticRules), bool aiConnector = default(bool), CertificateIssueInfo certIssueDetails = default(CertificateIssueInfo), CertificateChainInfo certificateChainInfo = default(CertificateChainInfo), string certificateFormat = default(string), CertificateTemplateInfo certificatesTemplateInfo = default(CertificateTemplateInfo), ClassicKeyDetailsInfo classicKeyDetails = default(ClassicKeyDetailsInfo), string clusterGwUrl = default(string), string displayMetadata = default(string), DynamicSecretProducerInfo dynamicSecretProducerDetails = default(DynamicSecretProducerInfo), List<CertificateExpirationEvent> expirationEvents = default(List<CertificateExpirationEvent>), ImporterInfo importerInfo = default(ImporterInfo), IssuerOverviewInfo issuerOverviewInfo = default(IssuerOverviewInfo), bool lockOnRead = default(bool), long lockTtl = default(long), List<NextAutoRotationEvent> nextRotationEvents = default(List<NextAutoRotationEvent>), OidcClientInfo oidcClientInfo = default(OidcClientInfo), PasswordPolicyInfo passwordPolicy = default(PasswordPolicyInfo), bool pendingRotateOnUnlock = default(bool), bool rotateOnUnlock = default(bool), RotatedSecretDetailsInfo rotatedSecretDetails = default(RotatedSecretDetailsInfo), SecureRemoteAccess secureRemoteAccessDetails = default(SecureRemoteAccess), StaticSecretDetailsInfo staticSecretInfo = default(StaticSecretDetailsInfo), TokenizerInfo tokenizerInfo = default(TokenizerInfo))
         {
             this.AgenticRules = agenticRules;
+            this.AiConnector = aiConnector;
             this.CertIssueDetails = certIssueDetails;
             this.CertificateChainInfo = certificateChainInfo;
             this.CertificateFormat = certificateFormat;
@@ -90,6 +92,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "agentic_rules", EmitDefaultValue = false)]
         public AgenticRules AgenticRules { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AiConnector
+        /// </summary>
+        [DataMember(Name = "ai_connector", EmitDefaultValue = true)]
+        public bool AiConnector { get; set; }
 
         /// <summary>
         /// Gets or Sets CertIssueDetails
@@ -232,6 +240,7 @@ namespace akeyless.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ItemGeneralInfo {\n");
             sb.Append("  AgenticRules: ").Append(AgenticRules).Append("\n");
+            sb.Append("  AiConnector: ").Append(AiConnector).Append("\n");
             sb.Append("  CertIssueDetails: ").Append(CertIssueDetails).Append("\n");
             sb.Append("  CertificateChainInfo: ").Append(CertificateChainInfo).Append("\n");
             sb.Append("  CertificateFormat: ").Append(CertificateFormat).Append("\n");

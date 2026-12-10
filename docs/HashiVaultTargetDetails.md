@@ -5,6 +5,7 @@ HashiVaultTargetDetails
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **VaultNamespaces** | **string** |  | [optional] 
 **VaultToken** | **string** |  | [optional] 
 **VaultUrl** | **string** |  | [optional] 

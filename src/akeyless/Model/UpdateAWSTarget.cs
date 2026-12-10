@@ -43,6 +43,7 @@ namespace akeyless.Model
         /// <param name="accessKey">AWS secret access key (required).</param>
         /// <param name="accessKeyId">AWS access key ID (required).</param>
         /// <param name="comment">Deprecated - use description.</param>
+        /// <param name="customField">Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2.</param>
         /// <param name="description">Description of the object.</param>
         /// <param name="generateExternalId">A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID.</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
@@ -61,7 +62,7 @@ namespace akeyless.Model
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
         /// <param name="updateVersion">Deprecated.</param>
         /// <param name="useGwCloudIdentity">Use the GW&#39;s Cloud IAM.</param>
-        public UpdateAWSTarget(string accessKey = default(string), string accessKeyId = default(string), string comment = default(string), string description = default(string), bool generateExternalId = default(bool), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string region = @"us-east-2", string roleArn = default(string), string rotateOnUnlock = default(string), string sessionToken = default(string), string token = default(string), string uidToken = default(string), bool updateVersion = default(bool), bool useGwCloudIdentity = default(bool))
+        public UpdateAWSTarget(string accessKey = default(string), string accessKeyId = default(string), string comment = default(string), Dictionary<string, string> customField = default(Dictionary<string, string>), string description = default(string), bool generateExternalId = default(bool), bool json = false, string keepPrevVersion = default(string), string key = default(string), string lockOnRead = default(string), string lockTtl = default(string), string maxVersions = default(string), string name = default(string), string newName = default(string), string region = @"us-east-2", string roleArn = default(string), string rotateOnUnlock = default(string), string sessionToken = default(string), string token = default(string), string uidToken = default(string), bool updateVersion = default(bool), bool useGwCloudIdentity = default(bool))
         {
             // to ensure "accessKey" is required (not null)
             if (accessKey == null)
@@ -82,6 +83,7 @@ namespace akeyless.Model
             }
             this.Name = name;
             this.Comment = comment;
+            this.CustomField = customField;
             this.Description = description;
             this.GenerateExternalId = generateExternalId;
             this.Json = json;
@@ -122,6 +124,13 @@ namespace akeyless.Model
         /// <value>Deprecated - use description</value>
         [DataMember(Name = "comment", EmitDefaultValue = false)]
         public string Comment { get; set; }
+
+        /// <summary>
+        /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+        /// </summary>
+        /// <value>Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2</value>
+        [DataMember(Name = "custom-field", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomField { get; set; }
 
         /// <summary>
         /// Description of the object
@@ -260,6 +269,7 @@ namespace akeyless.Model
             sb.Append("  AccessKey: ").Append(AccessKey).Append("\n");
             sb.Append("  AccessKeyId: ").Append(AccessKeyId).Append("\n");
             sb.Append("  Comment: ").Append(Comment).Append("\n");
+            sb.Append("  CustomField: ").Append(CustomField).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  GenerateExternalId: ").Append(GenerateExternalId).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");

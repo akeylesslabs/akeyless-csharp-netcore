@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **AwsSecretAccessKey** | **string** |  | [optional] 
 **AwsSessionToken** | **string** |  | [optional] 
 **AwsUserName** | **string** |  | [optional] 
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **GwCloudIdentityExternalIdOpt** | [**AWSGatewayCloudIdentityExternalIdOpt**](AWSGatewayCloudIdentityExternalIdOpt.md) |  | [optional] 
 **UseGwCloudIdentity** | **bool** |  | [optional] 
 

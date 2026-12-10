@@ -35,13 +35,21 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DockerhubTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="password">password.</param>
         /// <param name="userName">userName.</param>
-        public DockerhubTargetDetails(string password = default(string), string userName = default(string))
+        public DockerhubTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string password = default(string), string userName = default(string))
         {
+            this.CustomFields = customFields;
             this.Password = password;
             this.UserName = userName;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets Password
@@ -63,6 +71,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class DockerhubTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  Password: ").Append(Password).Append("\n");
             sb.Append("  UserName: ").Append(UserName).Append("\n");
             sb.Append("}\n");

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **BindDn** | **string** | Bind DN | 
 **BindDnPassword** | **string** | Bind DN Password | 
 **Comment** | **string** | Deprecated - use description | [optional] 
+**CustomField** | **Dictionary&lt;string, string&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: - -custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] 
 **Description** | **string** | Description of the object | [optional] 
 **Json** | **bool** | Set output format to JSON | [optional] [default to false]
 **KeepPrevVersion** | **string** | Whether to keep previous version [true/false]. If not set, use default according to account settings | [optional] 

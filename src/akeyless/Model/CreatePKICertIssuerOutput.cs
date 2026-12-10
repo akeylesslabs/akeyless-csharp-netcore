@@ -36,9 +36,11 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="CreatePKICertIssuerOutput" /> class.
         /// </summary>
         /// <param name="name">name.</param>
-        public CreatePKICertIssuerOutput(string name = default(string))
+        /// <param name="raKeyName">raKeyName.</param>
+        public CreatePKICertIssuerOutput(string name = default(string), string raKeyName = default(string))
         {
             this.Name = name;
+            this.RaKeyName = raKeyName;
         }
 
         /// <summary>
@@ -46,6 +48,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RaKeyName
+        /// </summary>
+        [DataMember(Name = "ra_key_name", EmitDefaultValue = false)]
+        public string RaKeyName { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -56,6 +64,7 @@ namespace akeyless.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CreatePKICertIssuerOutput {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  RaKeyName: ").Append(RaKeyName).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

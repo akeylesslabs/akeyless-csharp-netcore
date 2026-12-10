@@ -44,19 +44,21 @@ namespace akeyless.Model
         /// <param name="allowedDomains">Allowed domains for future leaf issuance, not inherited into the SCEP subordinate CA certificate.</param>
         /// <param name="commonName">Optional Common Name for the intermediate CA certificate.</param>
         /// <param name="deleteProtection">Protection from accidental deletion of this object [true/false].</param>
-        /// <param name="destinationPath">Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path..</param>
-        /// <param name="enableScep">Enable the fixed SCEP Stage 1 profile.</param>
+        /// <param name="destinationPath">Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path..</param>
+        /// <param name="enableScep">Enable SCEP issuance for static or dynamic challenge type.</param>
         /// <param name="extendedKeyUsage">Extended key usage for future leaf issuance (serverauth / clientauth / codesigning) (default to &quot;serverauth,clientauth&quot;).</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="maxPathLen">The maximum path length of the generated intermediate CA certificate (default to 0).</param>
         /// <param name="name">Base path for derived intermediate CA resources (required).</param>
         /// <param name="parentCaName">Parent PKI certificate issuer name.</param>
-        /// <param name="scepPassword">SCEP static challenge password. Request-only; never returned.</param>
+        /// <param name="scepAzureTarget">Existing Azure target to associate for dynamic SCEP mode.</param>
+        /// <param name="scepChallengeType">SCEP challenge type. Supported values: static and dynamic.</param>
+        /// <param name="scepPassword">SCEP static challenge password. Request-only; never returned. Not allowed for intune..</param>
         /// <param name="splitLevel">The number of fragments that the DFC key will be split into (default to 3).</param>
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="ttl">Maximum TTL for certificates issued by the new intermediate issuer, supported formats are s,m,h,d.</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
-        public GenerateIntermediateCA(string alg = default(string), string allowedDomains = default(string), string commonName = default(string), string deleteProtection = default(string), string destinationPath = default(string), bool enableScep = default(bool), string extendedKeyUsage = @"serverauth,clientauth", bool json = false, long maxPathLen = 0, string name = default(string), string parentCaName = default(string), string scepPassword = default(string), long splitLevel = 3, string token = default(string), string ttl = default(string), string uidToken = default(string))
+        public GenerateIntermediateCA(string alg = default(string), string allowedDomains = default(string), string commonName = default(string), string deleteProtection = default(string), string destinationPath = default(string), bool enableScep = default(bool), string extendedKeyUsage = @"serverauth,clientauth", bool json = false, long maxPathLen = 0, string name = default(string), string parentCaName = default(string), string scepAzureTarget = default(string), string scepChallengeType = default(string), string scepPassword = default(string), long splitLevel = 3, string token = default(string), string ttl = default(string), string uidToken = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -75,6 +77,8 @@ namespace akeyless.Model
             this.Json = json;
             this.MaxPathLen = maxPathLen;
             this.ParentCaName = parentCaName;
+            this.ScepAzureTarget = scepAzureTarget;
+            this.ScepChallengeType = scepChallengeType;
             this.ScepPassword = scepPassword;
             this.SplitLevel = splitLevel;
             this.Token = token;
@@ -110,16 +114,16 @@ namespace akeyless.Model
         public string DeleteProtection { get; set; }
 
         /// <summary>
-        /// Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
+        /// Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.
         /// </summary>
-        /// <value>Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.</value>
+        /// <value>Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.</value>
         [DataMember(Name = "destination-path", EmitDefaultValue = false)]
         public string DestinationPath { get; set; }
 
         /// <summary>
-        /// Enable the fixed SCEP Stage 1 profile
+        /// Enable SCEP issuance for static or dynamic challenge type
         /// </summary>
-        /// <value>Enable the fixed SCEP Stage 1 profile</value>
+        /// <value>Enable SCEP issuance for static or dynamic challenge type</value>
         [DataMember(Name = "enable-scep", EmitDefaultValue = true)]
         public bool EnableScep { get; set; }
 
@@ -159,9 +163,23 @@ namespace akeyless.Model
         public string ParentCaName { get; set; }
 
         /// <summary>
-        /// SCEP static challenge password. Request-only; never returned
+        /// Existing Azure target to associate for dynamic SCEP mode
         /// </summary>
-        /// <value>SCEP static challenge password. Request-only; never returned</value>
+        /// <value>Existing Azure target to associate for dynamic SCEP mode</value>
+        [DataMember(Name = "scep-azure-target", EmitDefaultValue = false)]
+        public string ScepAzureTarget { get; set; }
+
+        /// <summary>
+        /// SCEP challenge type. Supported values: static and dynamic
+        /// </summary>
+        /// <value>SCEP challenge type. Supported values: static and dynamic</value>
+        [DataMember(Name = "scep-challenge-type", EmitDefaultValue = false)]
+        public string ScepChallengeType { get; set; }
+
+        /// <summary>
+        /// SCEP static challenge password. Request-only; never returned. Not allowed for intune.
+        /// </summary>
+        /// <value>SCEP static challenge password. Request-only; never returned. Not allowed for intune.</value>
         [DataMember(Name = "scep-password", EmitDefaultValue = false)]
         public string ScepPassword { get; set; }
 
@@ -212,6 +230,8 @@ namespace akeyless.Model
             sb.Append("  MaxPathLen: ").Append(MaxPathLen).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ParentCaName: ").Append(ParentCaName).Append("\n");
+            sb.Append("  ScepAzureTarget: ").Append(ScepAzureTarget).Append("\n");
+            sb.Append("  ScepChallengeType: ").Append(ScepChallengeType).Append("\n");
             sb.Append("  ScepPassword: ").Append(ScepPassword).Append("\n");
             sb.Append("  SplitLevel: ").Append(SplitLevel).Append("\n");
             sb.Append("  Token: ").Append(Token).Append("\n");

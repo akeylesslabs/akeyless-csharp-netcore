@@ -35,6 +35,7 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="LdapTargetDetails" /> class.
         /// </summary>
+        /// <param name="customFields">customFields.</param>
         /// <param name="implementationType">implementationType.</param>
         /// <param name="ldapAudience">ldapAudience.</param>
         /// <param name="ldapBindDn">ldapBindDn.</param>
@@ -43,8 +44,9 @@ namespace akeyless.Model
         /// <param name="ldapTokenExpiration">ldapTokenExpiration.</param>
         /// <param name="ldapUrl">ldapUrl.</param>
         /// <param name="ldapUsername">ldapUsername.</param>
-        public LdapTargetDetails(string implementationType = default(string), string ldapAudience = default(string), string ldapBindDn = default(string), string ldapBindPassword = default(string), string ldapCertificate = default(string), string ldapTokenExpiration = default(string), string ldapUrl = default(string), string ldapUsername = default(string))
+        public LdapTargetDetails(Dictionary<string, string> customFields = default(Dictionary<string, string>), string implementationType = default(string), string ldapAudience = default(string), string ldapBindDn = default(string), string ldapBindPassword = default(string), string ldapCertificate = default(string), string ldapTokenExpiration = default(string), string ldapUrl = default(string), string ldapUsername = default(string))
         {
+            this.CustomFields = customFields;
             this.ImplementationType = implementationType;
             this.LdapAudience = ldapAudience;
             this.LdapBindDn = ldapBindDn;
@@ -54,6 +56,12 @@ namespace akeyless.Model
             this.LdapUrl = ldapUrl;
             this.LdapUsername = ldapUsername;
         }
+
+        /// <summary>
+        /// Gets or Sets CustomFields
+        /// </summary>
+        [DataMember(Name = "custom_fields", EmitDefaultValue = false)]
+        public Dictionary<string, string> CustomFields { get; set; }
 
         /// <summary>
         /// Gets or Sets ImplementationType
@@ -111,6 +119,7 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class LdapTargetDetails {\n");
+            sb.Append("  CustomFields: ").Append(CustomFields).Append("\n");
             sb.Append("  ImplementationType: ").Append(ImplementationType).Append("\n");
             sb.Append("  LdapAudience: ").Append(LdapAudience).Append("\n");
             sb.Append("  LdapBindDn: ").Append(LdapBindDn).Append("\n");

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AzureTargetId** | **long** |  | [optional] 
 **VarClient** | **string** |  | [optional] 
 **Name** | **string** |  | [optional] 
 **Secret** | **string** |  | [optional] 

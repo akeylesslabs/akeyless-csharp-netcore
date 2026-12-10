@@ -36,14 +36,16 @@ namespace akeyless.Model
         /// Initializes a new instance of the <see cref="BastionConfigReplyObj" /> class.
         /// </summary>
         /// <param name="clusterId">clusterId.</param>
+        /// <param name="deploymentLocked">Remote Access settings that a bastion&#39;s deployment configuration fixes, as paths in this config, shown read only. Ignored on update.</param>
         /// <param name="desktopApp">desktopApp.</param>
         /// <param name="gatorClusterId">gatorClusterId.</param>
         /// <param name="global">global.</param>
         /// <param name="sshBastion">sshBastion.</param>
         /// <param name="webBastion">webBastion.</param>
-        public BastionConfigReplyObj(string clusterId = default(string), SraDesktopAppConf desktopApp = default(SraDesktopAppConf), long gatorClusterId = default(long), BastionGlobalConf global = default(BastionGlobalConf), SshBastionConf sshBastion = default(SshBastionConf), WebBastionConf webBastion = default(WebBastionConf))
+        public BastionConfigReplyObj(string clusterId = default(string), List<string> deploymentLocked = default(List<string>), SraDesktopAppConf desktopApp = default(SraDesktopAppConf), long gatorClusterId = default(long), BastionGlobalConf global = default(BastionGlobalConf), SshBastionConf sshBastion = default(SshBastionConf), WebBastionConf webBastion = default(WebBastionConf))
         {
             this.ClusterId = clusterId;
+            this.DeploymentLocked = deploymentLocked;
             this.DesktopApp = desktopApp;
             this.GatorClusterId = gatorClusterId;
             this.Global = global;
@@ -56,6 +58,13 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "cluster_id", EmitDefaultValue = false)]
         public string ClusterId { get; set; }
+
+        /// <summary>
+        /// Remote Access settings that a bastion&#39;s deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+        /// </summary>
+        /// <value>Remote Access settings that a bastion&#39;s deployment configuration fixes, as paths in this config, shown read only. Ignored on update</value>
+        [DataMember(Name = "deployment_locked", EmitDefaultValue = false)]
+        public List<string> DeploymentLocked { get; set; }
 
         /// <summary>
         /// Gets or Sets DesktopApp
@@ -96,6 +105,7 @@ namespace akeyless.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class BastionConfigReplyObj {\n");
             sb.Append("  ClusterId: ").Append(ClusterId).Append("\n");
+            sb.Append("  DeploymentLocked: ").Append(DeploymentLocked).Append("\n");
             sb.Append("  DesktopApp: ").Append(DesktopApp).Append("\n");
             sb.Append("  GatorClusterId: ").Append(GatorClusterId).Append("\n");
             sb.Append("  Global: ").Append(Global).Append("\n");

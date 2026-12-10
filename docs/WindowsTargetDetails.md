@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Certificate** | **string** |  | [optional] 
 **ConnectionType** | **string** |  | [optional] 
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **DomainName** | **string** |  | [optional] 
 **Hostname** | **string** |  | [optional] 
 **Password** | **string** |  | [optional] 

@@ -35,21 +35,32 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BastionGlobalConf" /> class.
         /// </summary>
+        /// <param name="allowedAccessIds">Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC.</param>
         /// <param name="allowedBastionUrls">allowedBastionUrls.</param>
         /// <param name="allowedSshUrl">allowedSshUrl.</param>
+        /// <param name="blockedAccessIds">Access IDs refused a Remote Access session, even when allowed.</param>
         /// <param name="defaultSessionTtlMinutes">defaultSessionTtlMinutes.</param>
         /// <param name="legacySigningAlg">legacySigningAlg.</param>
         /// <param name="rdpUsernameSubClaim">rdpUsernameSubClaim.</param>
         /// <param name="sshUsernameSubClaim">sshUsernameSubClaim.</param>
-        public BastionGlobalConf(List<string> allowedBastionUrls = default(List<string>), string allowedSshUrl = default(string), long defaultSessionTtlMinutes = default(long), bool legacySigningAlg = default(bool), string rdpUsernameSubClaim = default(string), string sshUsernameSubClaim = default(string))
+        public BastionGlobalConf(List<string> allowedAccessIds = default(List<string>), List<string> allowedBastionUrls = default(List<string>), string allowedSshUrl = default(string), List<string> blockedAccessIds = default(List<string>), long defaultSessionTtlMinutes = default(long), bool legacySigningAlg = default(bool), string rdpUsernameSubClaim = default(string), string sshUsernameSubClaim = default(string))
         {
+            this.AllowedAccessIds = allowedAccessIds;
             this.AllowedBastionUrls = allowedBastionUrls;
             this.AllowedSshUrl = allowedSshUrl;
+            this.BlockedAccessIds = blockedAccessIds;
             this.DefaultSessionTtlMinutes = defaultSessionTtlMinutes;
             this.LegacySigningAlg = legacySigningAlg;
             this.RdpUsernameSubClaim = rdpUsernameSubClaim;
             this.SshUsernameSubClaim = sshUsernameSubClaim;
         }
+
+        /// <summary>
+        /// Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+        /// </summary>
+        /// <value>Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC</value>
+        [DataMember(Name = "allowed_access_ids", EmitDefaultValue = false)]
+        public List<string> AllowedAccessIds { get; set; }
 
         /// <summary>
         /// Gets or Sets AllowedBastionUrls
@@ -62,6 +73,13 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "allowed_ssh_url", EmitDefaultValue = false)]
         public string AllowedSshUrl { get; set; }
+
+        /// <summary>
+        /// Access IDs refused a Remote Access session, even when allowed
+        /// </summary>
+        /// <value>Access IDs refused a Remote Access session, even when allowed</value>
+        [DataMember(Name = "blocked_access_ids", EmitDefaultValue = false)]
+        public List<string> BlockedAccessIds { get; set; }
 
         /// <summary>
         /// Gets or Sets DefaultSessionTtlMinutes
@@ -95,8 +113,10 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class BastionGlobalConf {\n");
+            sb.Append("  AllowedAccessIds: ").Append(AllowedAccessIds).Append("\n");
             sb.Append("  AllowedBastionUrls: ").Append(AllowedBastionUrls).Append("\n");
             sb.Append("  AllowedSshUrl: ").Append(AllowedSshUrl).Append("\n");
+            sb.Append("  BlockedAccessIds: ").Append(BlockedAccessIds).Append("\n");
             sb.Append("  DefaultSessionTtlMinutes: ").Append(DefaultSessionTtlMinutes).Append("\n");
             sb.Append("  LegacySigningAlg: ").Append(LegacySigningAlg).Append("\n");
             sb.Append("  RdpUsernameSubClaim: ").Append(RdpUsernameSubClaim).Append("\n");

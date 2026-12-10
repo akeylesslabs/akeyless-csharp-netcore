@@ -35,24 +35,38 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GatewayUpdateRemoteAccess" /> class.
         /// </summary>
+        /// <param name="allowAgentForwarding">Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false].</param>
+        /// <param name="allowPortForwarding">Allow SSH port forwarding through the bastion [true/false].</param>
+        /// <param name="allowedAccessIds">Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list.</param>
         /// <param name="allowedSshUrl">Specify a valid SSH-URL to tunnel to SSH session (default to &quot;use-existing&quot;).</param>
         /// <param name="allowedUrls">List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list) (default to &quot;use-existing&quot;).</param>
+        /// <param name="blockedAccessIds">Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list.</param>
+        /// <param name="captureKeystrokes">Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false].</param>
+        /// <param name="captureOutput">Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false].</param>
         /// <param name="defaultSessionTtlMinutes">Default session TTL in minutes (default to &quot;use-existing&quot;).</param>
         /// <param name="hideSessionRecording">Specifies whether to show/hide if the session is currently recorded [true/false].</param>
         /// <param name="json">Set output format to JSON (default to false).</param>
         /// <param name="kexalgs">Decide which algorithm will be used as part of the SSH initial hand-shake process (default to &quot;use-existing&quot;).</param>
         /// <param name="keyboardLayout">Enable support for additional keyboard layouts (default to &quot;use-existing&quot;).</param>
         /// <param name="legacySshAlgorithm">Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false].</param>
+        /// <param name="maskPatterns">An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns.</param>
+        /// <param name="maskSecrets">Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false].</param>
         /// <param name="rdpTargetConfiguration">Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email (default to &quot;use-existing&quot;).</param>
         /// <param name="sshTargetConfiguration">Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email (default to &quot;use-existing&quot;).</param>
         /// <param name="token">Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;).</param>
         /// <param name="uidToken">The universal identity token, Required only for universal_identity authentication.</param>
-        public GatewayUpdateRemoteAccess(string allowedSshUrl = @"use-existing", string allowedUrls = @"use-existing", string defaultSessionTtlMinutes = @"use-existing", string hideSessionRecording = default(string), bool json = false, string kexalgs = @"use-existing", string keyboardLayout = @"use-existing", string legacySshAlgorithm = default(string), string rdpTargetConfiguration = @"use-existing", string sshTargetConfiguration = @"use-existing", string token = default(string), string uidToken = default(string))
+        public GatewayUpdateRemoteAccess(string allowAgentForwarding = default(string), string allowPortForwarding = default(string), List<string> allowedAccessIds = default(List<string>), string allowedSshUrl = @"use-existing", string allowedUrls = @"use-existing", List<string> blockedAccessIds = default(List<string>), string captureKeystrokes = default(string), string captureOutput = default(string), string defaultSessionTtlMinutes = @"use-existing", string hideSessionRecording = default(string), bool json = false, string kexalgs = @"use-existing", string keyboardLayout = @"use-existing", string legacySshAlgorithm = default(string), List<string> maskPatterns = default(List<string>), string maskSecrets = default(string), string rdpTargetConfiguration = @"use-existing", string sshTargetConfiguration = @"use-existing", string token = default(string), string uidToken = default(string))
         {
+            this.AllowAgentForwarding = allowAgentForwarding;
+            this.AllowPortForwarding = allowPortForwarding;
+            this.AllowedAccessIds = allowedAccessIds;
             // use default value if no "allowedSshUrl" provided
             this.AllowedSshUrl = allowedSshUrl ?? @"use-existing";
             // use default value if no "allowedUrls" provided
             this.AllowedUrls = allowedUrls ?? @"use-existing";
+            this.BlockedAccessIds = blockedAccessIds;
+            this.CaptureKeystrokes = captureKeystrokes;
+            this.CaptureOutput = captureOutput;
             // use default value if no "defaultSessionTtlMinutes" provided
             this.DefaultSessionTtlMinutes = defaultSessionTtlMinutes ?? @"use-existing";
             this.HideSessionRecording = hideSessionRecording;
@@ -62,6 +76,8 @@ namespace akeyless.Model
             // use default value if no "keyboardLayout" provided
             this.KeyboardLayout = keyboardLayout ?? @"use-existing";
             this.LegacySshAlgorithm = legacySshAlgorithm;
+            this.MaskPatterns = maskPatterns;
+            this.MaskSecrets = maskSecrets;
             // use default value if no "rdpTargetConfiguration" provided
             this.RdpTargetConfiguration = rdpTargetConfiguration ?? @"use-existing";
             // use default value if no "sshTargetConfiguration" provided
@@ -69,6 +85,27 @@ namespace akeyless.Model
             this.Token = token;
             this.UidToken = uidToken;
         }
+
+        /// <summary>
+        /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+        /// </summary>
+        /// <value>Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]</value>
+        [DataMember(Name = "allow-agent-forwarding", EmitDefaultValue = false)]
+        public string AllowAgentForwarding { get; set; }
+
+        /// <summary>
+        /// Allow SSH port forwarding through the bastion [true/false]
+        /// </summary>
+        /// <value>Allow SSH port forwarding through the bastion [true/false]</value>
+        [DataMember(Name = "allow-port-forwarding", EmitDefaultValue = false)]
+        public string AllowPortForwarding { get; set; }
+
+        /// <summary>
+        /// Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+        /// </summary>
+        /// <value>Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list</value>
+        [DataMember(Name = "allowed-access-ids", EmitDefaultValue = false)]
+        public List<string> AllowedAccessIds { get; set; }
 
         /// <summary>
         /// Specify a valid SSH-URL to tunnel to SSH session
@@ -83,6 +120,27 @@ namespace akeyless.Model
         /// <value>List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)</value>
         [DataMember(Name = "allowed-urls", EmitDefaultValue = false)]
         public string AllowedUrls { get; set; }
+
+        /// <summary>
+        /// Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+        /// </summary>
+        /// <value>Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list</value>
+        [DataMember(Name = "blocked-access-ids", EmitDefaultValue = false)]
+        public List<string> BlockedAccessIds { get; set; }
+
+        /// <summary>
+        /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+        /// </summary>
+        /// <value>Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]</value>
+        [DataMember(Name = "capture-keystrokes", EmitDefaultValue = false)]
+        public string CaptureKeystrokes { get; set; }
+
+        /// <summary>
+        /// Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+        /// </summary>
+        /// <value>Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]</value>
+        [DataMember(Name = "capture-output", EmitDefaultValue = false)]
+        public string CaptureOutput { get; set; }
 
         /// <summary>
         /// Default session TTL in minutes
@@ -127,6 +185,20 @@ namespace akeyless.Model
         public string LegacySshAlgorithm { get; set; }
 
         /// <summary>
+        /// An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+        /// </summary>
+        /// <value>An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns</value>
+        [DataMember(Name = "mask-patterns", EmitDefaultValue = false)]
+        public List<string> MaskPatterns { get; set; }
+
+        /// <summary>
+        /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+        /// </summary>
+        /// <value>Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]</value>
+        [DataMember(Name = "mask-secrets", EmitDefaultValue = false)]
+        public string MaskSecrets { get; set; }
+
+        /// <summary>
         /// Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
         /// </summary>
         /// <value>Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email</value>
@@ -162,14 +234,22 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GatewayUpdateRemoteAccess {\n");
+            sb.Append("  AllowAgentForwarding: ").Append(AllowAgentForwarding).Append("\n");
+            sb.Append("  AllowPortForwarding: ").Append(AllowPortForwarding).Append("\n");
+            sb.Append("  AllowedAccessIds: ").Append(AllowedAccessIds).Append("\n");
             sb.Append("  AllowedSshUrl: ").Append(AllowedSshUrl).Append("\n");
             sb.Append("  AllowedUrls: ").Append(AllowedUrls).Append("\n");
+            sb.Append("  BlockedAccessIds: ").Append(BlockedAccessIds).Append("\n");
+            sb.Append("  CaptureKeystrokes: ").Append(CaptureKeystrokes).Append("\n");
+            sb.Append("  CaptureOutput: ").Append(CaptureOutput).Append("\n");
             sb.Append("  DefaultSessionTtlMinutes: ").Append(DefaultSessionTtlMinutes).Append("\n");
             sb.Append("  HideSessionRecording: ").Append(HideSessionRecording).Append("\n");
             sb.Append("  Json: ").Append(Json).Append("\n");
             sb.Append("  Kexalgs: ").Append(Kexalgs).Append("\n");
             sb.Append("  KeyboardLayout: ").Append(KeyboardLayout).Append("\n");
             sb.Append("  LegacySshAlgorithm: ").Append(LegacySshAlgorithm).Append("\n");
+            sb.Append("  MaskPatterns: ").Append(MaskPatterns).Append("\n");
+            sb.Append("  MaskSecrets: ").Append(MaskSecrets).Append("\n");
             sb.Append("  RdpTargetConfiguration: ").Append(RdpTargetConfiguration).Append("\n");
             sb.Append("  SshTargetConfiguration: ").Append(SshTargetConfiguration).Append("\n");
             sb.Append("  Token: ").Append(Token).Append("\n");

@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **NewName** | **string** | New item name | [optional] 
 **OutputRule** | **List&lt;string&gt;** | Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets) | [optional] 
 **RmTag** | **List&lt;string&gt;** | List of the existent tags that will be removed from this item | [optional] 
-**RotateAfterDisconnect** | **string** | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. | [optional] 
+**RotateAfterDisconnect** | **string** | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] | [optional] 
 **RotateOnUnlock** | **string** | Rotate this secret after it is unlocked | [optional] 
 **SecureAccessAddHost** | **List&lt;string&gt;** | List of the new hosts that will be attached to SRA servers host | [optional] 
 **SecureAccessAllowExternalUser** | **string** | Allow providing external user for a domain users [true/false] | [optional] 

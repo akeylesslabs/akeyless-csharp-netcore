@@ -5,6 +5,7 @@ OktaTargetDetails defines details for an Okta target
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CustomFields** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **OktaApiToken** | **string** |  | [optional] 
 **OktaUrl** | **string** |  | [optional] 
 

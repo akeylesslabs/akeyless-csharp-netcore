@@ -35,15 +35,25 @@ namespace akeyless.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AWSPayload" /> class.
         /// </summary>
+        /// <param name="awsTargetId">awsTargetId.</param>
         /// <param name="key">key.</param>
         /// <param name="region">region.</param>
         /// <param name="secret">secret.</param>
-        public AWSPayload(string key = default(string), string region = default(string), string secret = default(string))
+        /// <param name="sessionToken">SessionToken is filled only at run time, from the target; a request that sets it is refused.</param>
+        public AWSPayload(long awsTargetId = default(long), string key = default(string), string region = default(string), string secret = default(string), string sessionToken = default(string))
         {
+            this.AwsTargetId = awsTargetId;
             this.Key = key;
             this.Region = region;
             this.Secret = secret;
+            this.SessionToken = sessionToken;
         }
+
+        /// <summary>
+        /// Gets or Sets AwsTargetId
+        /// </summary>
+        [DataMember(Name = "aws_target_id", EmitDefaultValue = false)]
+        public long AwsTargetId { get; set; }
 
         /// <summary>
         /// Gets or Sets Key
@@ -64,6 +74,13 @@ namespace akeyless.Model
         public string Secret { get; set; }
 
         /// <summary>
+        /// SessionToken is filled only at run time, from the target; a request that sets it is refused
+        /// </summary>
+        /// <value>SessionToken is filled only at run time, from the target; a request that sets it is refused</value>
+        [DataMember(Name = "session_token", EmitDefaultValue = false)]
+        public string SessionToken { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -71,9 +88,11 @@ namespace akeyless.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AWSPayload {\n");
+            sb.Append("  AwsTargetId: ").Append(AwsTargetId).Append("\n");
             sb.Append("  Key: ").Append(Key).Append("\n");
             sb.Append("  Region: ").Append(Region).Append("\n");
             sb.Append("  Secret: ").Append(Secret).Append("\n");
+            sb.Append("  SessionToken: ").Append(SessionToken).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

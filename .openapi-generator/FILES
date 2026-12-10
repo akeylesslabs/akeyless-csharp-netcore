@@ -3,7 +3,9 @@ README.md
 akeyless.sln
 api/openapi.yaml
 appveyor.yml
+docs/AIConnectorOutput.md
 docs/APIKeyAccessRules.md
+docs/ARAAllowedHosts.md
 docs/AWSGatewayCloudIdentityExternalIdOpt.md
 docs/AWSIAMAccessRules.md
 docs/AWSPayload.md
@@ -29,6 +31,9 @@ docs/AdminsConfigPart.md
 docs/AerospikeTargetDetails.md
 docs/AgenticRule.md
 docs/AgenticRules.md
+docs/AiConnectorAdd.md
+docs/AiConnectorList.md
+docs/AiConnectorRemove.md
 docs/AiInsightsConfigPart.md
 docs/AiInsightsSetting.md
 docs/AiModelEntry.md
@@ -662,6 +667,7 @@ docs/GenerateCsr.md
 docs/GenerateCsrOutput.md
 docs/GenerateIntermediateCA.md
 docs/GenerateIntermediateCAOutput.md
+docs/GenericACMETargetDetails.md
 docs/GetAccountSettings.md
 docs/GetAccountSettingsCommandOutput.md
 docs/GetAnalyticsData.md
@@ -863,6 +869,7 @@ docs/OktaTargetDetails.md
 docs/OnePasswordMigration.md
 docs/OnePasswordPayload.md
 docs/OpenAITargetDetails.md
+docs/OracleStandbyDetails.md
 docs/PKICertificateIssueDetails.md
 docs/PasswordBreachInfo.md
 docs/PasswordExpirationInfo.md
@@ -1062,6 +1069,7 @@ docs/TargetCreateEks.md
 docs/TargetCreateF5BigIp.md
 docs/TargetCreateGcp.md
 docs/TargetCreateGemini.md
+docs/TargetCreateGenericACME.md
 docs/TargetCreateGithub.md
 docs/TargetCreateGitlab.md
 docs/TargetCreateGke.md
@@ -1115,6 +1123,7 @@ docs/TargetUpdateEks.md
 docs/TargetUpdateF5BigIp.md
 docs/TargetUpdateGcp.md
 docs/TargetUpdateGemini.md
+docs/TargetUpdateGenericACME.md
 docs/TargetUpdateGithub.md
 docs/TargetUpdateGitlab.md
 docs/TargetUpdateGke.md
@@ -1309,6 +1318,15 @@ docs/WindowsServiceAttributes.md
 docs/WindowsTargetDetails.md
 docs/ZeroSSLTargetDetails.md
 git_push.sh
+src/akeyless.Test/Model/AIConnectorOutputTests.cs
+src/akeyless.Test/Model/ARAAllowedHostsTests.cs
+src/akeyless.Test/Model/AiConnectorAddTests.cs
+src/akeyless.Test/Model/AiConnectorListTests.cs
+src/akeyless.Test/Model/AiConnectorRemoveTests.cs
+src/akeyless.Test/Model/GenericACMETargetDetailsTests.cs
+src/akeyless.Test/Model/OracleStandbyDetailsTests.cs
+src/akeyless.Test/Model/TargetCreateGenericACMETests.cs
+src/akeyless.Test/Model/TargetUpdateGenericACMETests.cs
 src/akeyless.Test/akeyless.Test.csproj
 src/akeyless/Api/V2Api.cs
 src/akeyless/Client/ApiClient.cs
@@ -1327,7 +1345,9 @@ src/akeyless/Client/Multimap.cs
 src/akeyless/Client/OpenAPIDateConverter.cs
 src/akeyless/Client/RequestOptions.cs
 src/akeyless/Client/RetryConfiguration.cs
+src/akeyless/Model/AIConnectorOutput.cs
 src/akeyless/Model/APIKeyAccessRules.cs
+src/akeyless/Model/ARAAllowedHosts.cs
 src/akeyless/Model/AWSGatewayCloudIdentityExternalIdOpt.cs
 src/akeyless/Model/AWSIAMAccessRules.cs
 src/akeyless/Model/AWSPayload.cs
@@ -1354,6 +1374,9 @@ src/akeyless/Model/AdminsConfigPart.cs
 src/akeyless/Model/AerospikeTargetDetails.cs
 src/akeyless/Model/AgenticRule.cs
 src/akeyless/Model/AgenticRules.cs
+src/akeyless/Model/AiConnectorAdd.cs
+src/akeyless/Model/AiConnectorList.cs
+src/akeyless/Model/AiConnectorRemove.cs
 src/akeyless/Model/AiInsightsConfigPart.cs
 src/akeyless/Model/AiInsightsSetting.cs
 src/akeyless/Model/AiModelEntry.cs
@@ -1987,6 +2010,7 @@ src/akeyless/Model/GenerateCsr.cs
 src/akeyless/Model/GenerateCsrOutput.cs
 src/akeyless/Model/GenerateIntermediateCA.cs
 src/akeyless/Model/GenerateIntermediateCAOutput.cs
+src/akeyless/Model/GenericACMETargetDetails.cs
 src/akeyless/Model/GetAccountSettings.cs
 src/akeyless/Model/GetAccountSettingsCommandOutput.cs
 src/akeyless/Model/GetAnalyticsData.cs
@@ -2188,6 +2212,7 @@ src/akeyless/Model/OktaTargetDetails.cs
 src/akeyless/Model/OnePasswordMigration.cs
 src/akeyless/Model/OnePasswordPayload.cs
 src/akeyless/Model/OpenAITargetDetails.cs
+src/akeyless/Model/OracleStandbyDetails.cs
 src/akeyless/Model/PKICertificateIssueDetails.cs
 src/akeyless/Model/PasswordBreachInfo.cs
 src/akeyless/Model/PasswordExpirationInfo.cs
@@ -2387,6 +2412,7 @@ src/akeyless/Model/TargetCreateEks.cs
 src/akeyless/Model/TargetCreateF5BigIp.cs
 src/akeyless/Model/TargetCreateGcp.cs
 src/akeyless/Model/TargetCreateGemini.cs
+src/akeyless/Model/TargetCreateGenericACME.cs
 src/akeyless/Model/TargetCreateGithub.cs
 src/akeyless/Model/TargetCreateGitlab.cs
 src/akeyless/Model/TargetCreateGke.cs
@@ -2440,6 +2466,7 @@ src/akeyless/Model/TargetUpdateEks.cs
 src/akeyless/Model/TargetUpdateF5BigIp.cs
 src/akeyless/Model/TargetUpdateGcp.cs
 src/akeyless/Model/TargetUpdateGemini.cs
+src/akeyless/Model/TargetUpdateGenericACME.cs
 src/akeyless/Model/TargetUpdateGithub.cs
 src/akeyless/Model/TargetUpdateGitlab.cs
 src/akeyless/Model/TargetUpdateGke.cs

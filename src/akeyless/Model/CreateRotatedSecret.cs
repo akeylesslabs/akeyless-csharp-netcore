@@ -63,7 +63,7 @@ namespace akeyless.Model
         /// <param name="metadata">Deprecated - use description.</param>
         /// <param name="name">Secret name (required).</param>
         /// <param name="passwordLength">The length of the password to be generated.</param>
-        /// <param name="rotateAfterDisconnect">StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect..</param>
+        /// <param name="rotateAfterDisconnect">Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay].</param>
         /// <param name="rotateOnUnlock">Rotate this secret after it is unlocked.</param>
         /// <param name="rotatedPassword">rotated-username password (relevant only for rotator-type&#x3D;password).</param>
         /// <param name="rotatedUsername">username to be rotated, if selected use-self-creds at rotator-creds-type, this username will try to rotate it&#39;s own password, if use-target-creds is selected, target credentials will be use to rotate the rotated-password (relevant only for rotator-type&#x3D;password).</param>
@@ -343,9 +343,9 @@ namespace akeyless.Model
         public string PasswordLength { get; set; }
 
         /// <summary>
-        /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+        /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
         /// </summary>
-        /// <value>StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.</value>
+        /// <value>Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]</value>
         [DataMember(Name = "rotate-after-disconnect", EmitDefaultValue = false)]
         public string RotateAfterDisconnect { get; set; }
 

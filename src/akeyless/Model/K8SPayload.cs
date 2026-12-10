@@ -38,17 +38,19 @@ namespace akeyless.Model
         /// <param name="ca">ca.</param>
         /// <param name="clientCert">clientCert.</param>
         /// <param name="clientKey">clientKey.</param>
+        /// <param name="k8sTargetId">k8sTargetId.</param>
         /// <param name="varNamespace">varNamespace.</param>
         /// <param name="password">password.</param>
         /// <param name="server">server.</param>
         /// <param name="skipSystem">skipSystem.</param>
         /// <param name="token">token.</param>
         /// <param name="username">username.</param>
-        public K8SPayload(List<int> ca = default(List<int>), List<int> clientCert = default(List<int>), List<int> clientKey = default(List<int>), string varNamespace = default(string), string password = default(string), string server = default(string), bool skipSystem = default(bool), string token = default(string), string username = default(string))
+        public K8SPayload(List<int> ca = default(List<int>), List<int> clientCert = default(List<int>), List<int> clientKey = default(List<int>), long k8sTargetId = default(long), string varNamespace = default(string), string password = default(string), string server = default(string), bool skipSystem = default(bool), string token = default(string), string username = default(string))
         {
             this.Ca = ca;
             this.ClientCert = clientCert;
             this.ClientKey = clientKey;
+            this.K8sTargetId = k8sTargetId;
             this.Namespace = varNamespace;
             this.Password = password;
             this.Server = server;
@@ -74,6 +76,12 @@ namespace akeyless.Model
         /// </summary>
         [DataMember(Name = "client_key", EmitDefaultValue = false)]
         public List<int> ClientKey { get; set; }
+
+        /// <summary>
+        /// Gets or Sets K8sTargetId
+        /// </summary>
+        [DataMember(Name = "k8s_target_id", EmitDefaultValue = false)]
+        public long K8sTargetId { get; set; }
 
         /// <summary>
         /// Gets or Sets Namespace
@@ -122,6 +130,7 @@ namespace akeyless.Model
             sb.Append("  Ca: ").Append(Ca).Append("\n");
             sb.Append("  ClientCert: ").Append(ClientCert).Append("\n");
             sb.Append("  ClientKey: ").Append(ClientKey).Append("\n");
+            sb.Append("  K8sTargetId: ").Append(K8sTargetId).Append("\n");
             sb.Append("  Namespace: ").Append(Namespace).Append("\n");
             sb.Append("  Password: ").Append(Password).Append("\n");
             sb.Append("  Server: ").Append(Server).Append("\n");
