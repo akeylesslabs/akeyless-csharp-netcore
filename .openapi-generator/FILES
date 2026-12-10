@@ -1318,15 +1318,6 @@ docs/WindowsServiceAttributes.md
 docs/WindowsTargetDetails.md
 docs/ZeroSSLTargetDetails.md
 git_push.sh
-src/akeyless.Test/Model/AIConnectorOutputTests.cs
-src/akeyless.Test/Model/ARAAllowedHostsTests.cs
-src/akeyless.Test/Model/AiConnectorAddTests.cs
-src/akeyless.Test/Model/AiConnectorListTests.cs
-src/akeyless.Test/Model/AiConnectorRemoveTests.cs
-src/akeyless.Test/Model/GenericACMETargetDetailsTests.cs
-src/akeyless.Test/Model/OracleStandbyDetailsTests.cs
-src/akeyless.Test/Model/TargetCreateGenericACMETests.cs
-src/akeyless.Test/Model/TargetUpdateGenericACMETests.cs
 src/akeyless.Test/akeyless.Test.csproj
 src/akeyless/Api/V2Api.cs
 src/akeyless/Client/ApiClient.cs
